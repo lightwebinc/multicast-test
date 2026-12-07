@@ -1,0 +1,460 @@
+{
+  "id": "transport.multicast-interest-v1",
+  "name": "Multicast topic interest: the header, ANNOUNCE, DIGEST, ACK and RESYNC, extensions, the delivered scope and delivery addresses",
+  "version": "1.0.0",
+  "note": "Bytes come from the reference encoders. Every field they encode is recorded, so an implementation of the BRC text can rebuild each datagram. Vectors marked printedInTheText are the BRC's own test vectors, asserted byte for byte.",
+  "reference_impl": "github.com/lightwebinc/shard-common@v0.29.0",
+  "standardSource": {
+    "commit": "8c1a7f4d",
+    "path": "transactions/0223.md",
+    "pullRequest": "391",
+    "repository": "https://github.com/bsv-blockchain/BRCs",
+    "status": "proposed as BRC-223; not merged"
+  },
+  "license": "Apache-2.0",
+  "contributor": "Lightweb Inc.",
+  "topics": {
+    "tm_example": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee",
+    "tm_second": "009d2ada6bba2ba1a905f60852690b0f8451b61aa3e66211e802f9fc42d477a2",
+    "tm_third": "28f74b25e2613b9215c41336e30f393fffc41f1cf1a4dc8a81604224979983aa"
+  },
+  "vectors": [
+    {
+      "id": "brc223.header.every-field",
+      "clause": "Header; Test Vectors 1",
+      "kind": "resync",
+      "fields": {
+        "count": 0,
+        "flags": 165,
+        "hops": 3,
+        "result": 0,
+        "senderId": "1122334455667788",
+        "seq": "0102030405060708",
+        "token": "99aabbccddeeff00",
+        "version": 7
+      },
+      "hex": "e3e1f3e802bf53a50703000000000000112233445566778899aabbccddeeff000102030405060708",
+      "printedInTheText": true
+    },
+    {
+      "id": "brc223.announce.one-record-with-delivery",
+      "clause": "ANNOUNCE; Extensions; Test Vectors 2",
+      "kind": "announce",
+      "fields": {
+        "count": 1,
+        "extensions": [],
+        "flags": 3,
+        "hops": 0,
+        "records": [
+          {
+            "extensions": [
+              {
+                "type": 1,
+                "valueHex": "0101060023d320010db8000000000000000000000010"
+              }
+            ],
+            "lifetime": 4294967295,
+            "topicId": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee"
+          }
+        ],
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001001",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf500300000000000100000123456789abcdefffc6762020336b010000000000001001a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481eeffffffff00190100160101060023d320010db8000000000000000000000010",
+      "printedInTheText": true
+    },
+    {
+      "id": "brc223.ack.address-not-honored",
+      "clause": "ACK; Statuses; Test Vectors 2",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000001001",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001001",
+        "setCount": 1,
+        "setDigest": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 128
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf520000000000000100000123456789abcdefffc6762020336b01000000000000100100000000000010010000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e1000008000",
+      "printedInTheText": true,
+      "heldTopics": [
+        "tm_example"
+      ]
+    },
+    {
+      "id": "brc223.scope.list",
+      "clause": "Delivered Scope; Test Vectors 3",
+      "kind": "scope",
+      "fields": {
+        "all": false,
+        "containsTmExample": false,
+        "domain": 1,
+        "generationId": "01000000000000000000000000000000",
+        "groupOfTmExample": "10a3",
+        "groups": [
+          "1001",
+          "10fe"
+        ],
+        "scopeGen": "89b344fc",
+        "shardBits": 8
+      },
+      "hex": "01080000010000000000000000000000000000000002100110fe",
+      "printedInTheText": true
+    },
+    {
+      "id": "brc223.delivery.unicast-records-ipv6",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "fields": {
+        "address": "2001:db8::10",
+        "encoding": 1,
+        "kind": 1,
+        "port": 9171
+      },
+      "hex": "0101060023d320010db8000000000000000000000010"
+    },
+    {
+      "id": "brc223.announce.empty",
+      "clause": "ANNOUNCE",
+      "kind": "announce",
+      "fields": {
+        "count": 0,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "records": [],
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001002",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf500000000000000000000123456789abcdefffc6762020336b010000000000001002"
+    },
+    {
+      "id": "brc223.announce.withdraw-set-and-extension",
+      "clause": "ANNOUNCE; Extensions",
+      "kind": "announce",
+      "fields": {
+        "count": 2,
+        "extensions": [
+          {
+            "type": 126,
+            "valueHex": "cafe"
+          }
+        ],
+        "flags": 0,
+        "hops": 2,
+        "records": [
+          {
+            "extensions": [],
+            "lifetime": 0,
+            "topicId": "009d2ada6bba2ba1a905f60852690b0f8451b61aa3e66211e802f9fc42d477a2"
+          },
+          {
+            "extensions": [],
+            "lifetime": 300,
+            "topicId": "28f74b25e2613b9215c41336e30f393fffc41f1cf1a4dc8a81604224979983aa"
+          }
+        ],
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001003",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf500000020000000200000123456789abcdefffc6762020336b010000000000001003009d2ada6bba2ba1a905f60852690b0f8451b61aa3e66211e802f9fc42d477a200000000000028f74b25e2613b9215c41336e30f393fffc41f1cf1a4dc8a81604224979983aa0000012c00007e0002cafe"
+    },
+    {
+      "id": "brc223.digest.first-contact",
+      "clause": "DIGEST",
+      "kind": "digest",
+      "fields": {
+        "count": 0,
+        "flags": 0,
+        "hops": 0,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001000",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "since": "0000000000000000",
+        "token": "0000000000000000",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf510000000000000000000123456789abcdef00000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "brc223.digest.refresh-three-topics",
+      "clause": "DIGEST",
+      "kind": "digest",
+      "fields": {
+        "count": 0,
+        "flags": 0,
+        "hops": 0,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001004",
+        "setCount": 3,
+        "setDigest": "8b268456a85d987c17943533783f051a76e84d779a3c48355c13737ec81975e6",
+        "since": "0000000000000000",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf510000000000000000000123456789abcdefffc6762020336b010000000000001004000000000000000000000003000000008b268456a85d987c17943533783f051a76e84d779a3c48355c13737ec81975e6",
+      "heldTopics": [
+        "tm_example",
+        "tm_second",
+        "tm_third"
+      ]
+    },
+    {
+      "id": "brc223.digest.end-of-replay",
+      "clause": "DIGEST",
+      "kind": "digest",
+      "fields": {
+        "count": 0,
+        "flags": 0,
+        "hops": 0,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001006",
+        "setCount": 1,
+        "setDigest": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee",
+        "since": "0000000000001005",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf510000000000000000000123456789abcdefffc6762020336b01000000000000100600000000000010050000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee",
+      "heldTopics": [
+        "tm_example"
+      ]
+    },
+    {
+      "id": "brc223.digest.probe",
+      "clause": "DIGEST; Header flags",
+      "kind": "digest",
+      "fields": {
+        "count": 0,
+        "flags": 3,
+        "hops": 0,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001007",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "since": "0000000000000000",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf510300000000000000000123456789abcdefffc6762020336b010000000000001007000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "brc223.ack.token",
+      "clause": "ACK",
+      "kind": "ack",
+      "fields": {
+        "body": false,
+        "count": 0,
+        "flags": 0,
+        "hops": 0,
+        "result": 1,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001000",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf520000000100000000000123456789abcdefffc6762020336b010000000000001000"
+    },
+    {
+      "id": "brc223.ack.version",
+      "clause": "ACK; Header, Version",
+      "kind": "ack",
+      "fields": {
+        "body": false,
+        "count": 0,
+        "flags": 0,
+        "hops": 0,
+        "result": 5,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001000",
+        "token": "0000000000000000",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf520000000500000000000123456789abcdef00000000000000000000000000001000"
+    },
+    {
+      "id": "brc223.ack.mismatch",
+      "clause": "ACK",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 0,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000001003",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 3,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001004",
+        "setCount": 1,
+        "setDigest": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee",
+        "statuses": [],
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf520000000300000000000123456789abcdefffc6762020336b01000000000000100400000000000010030000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e10",
+      "heldTopics": [
+        "tm_example"
+      ]
+    },
+    {
+      "id": "brc223.ack.scope-and-two-statuses",
+      "clause": "ACK; Statuses; Delivered Scope",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 2,
+        "extensions": [
+          {
+            "type": 2,
+            "valueHex": "01080000010000000000000000000000000000000002100110fe"
+          }
+        ],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000001008",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "89b344fc",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001008",
+        "setCount": 1,
+        "setDigest": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 1
+          },
+          {
+            "index": 2,
+            "status": 3
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf520000000000000200000123456789abcdefffc6762020336b01000000000000100800000000000010080000000189b344fca34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e10000001000002030002001a01080000010000000000000000000000000000000002100110fe",
+      "heldTopics": [
+        "tm_example"
+      ]
+    },
+    {
+      "id": "brc223.resync.every-sender",
+      "clause": "RESYNC",
+      "kind": "resync",
+      "fields": {
+        "count": 0,
+        "flags": 0,
+        "hops": 0,
+        "result": 0,
+        "senderId": "0000000000000000",
+        "seq": "0000000000000000",
+        "token": "0000000000000000",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf53000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "brc223.reject.short",
+      "clause": "Header",
+      "kind": "resync",
+      "hex": "e3e1f3e802bf530000000000000000000000000000000000000000000000000000000000000000",
+      "why": "39 bytes: shorter than the header"
+    },
+    {
+      "id": "brc223.reject.magic",
+      "clause": "Header",
+      "kind": "resync",
+      "hex": "e4e1f3e802bf53000000000000000000000000000000000000000000000000000000000000000000",
+      "why": "the first byte of the magic is changed"
+    },
+    {
+      "id": "brc223.reject.protocol-version",
+      "clause": "Header",
+      "kind": "resync",
+      "hex": "e3e1f3e802be53000000000000000000000000000000000000000000000000000000000000000000",
+      "why": "ProtoVer is not 0x02BF"
+    },
+    {
+      "id": "brc223.reject.message-type",
+      "clause": "Header",
+      "kind": "resync",
+      "hex": "e3e1f3e802bf54000000000000000000000000000000000000000000000000000000000000000000",
+      "why": "MsgType 0x54 is not an interest message"
+    },
+    {
+      "id": "brc223.reject.digest-short",
+      "clause": "DIGEST",
+      "kind": "digest",
+      "hex": "e3e1f3e802bf510000000000000000000123456789abcdefffc6762020336b010000000000001004000000000000000000000003000000008b268456a85d987c17943533783f051a76e84d779a3c48355c13737ec81975",
+      "why": "87 bytes: a DIGEST shorter than 88 bytes"
+    },
+    {
+      "id": "brc223.reject.announce-count",
+      "clause": "ANNOUNCE",
+      "kind": "announce",
+      "hex": "e3e1f3e802bf500300000000000200000123456789abcdefffc6762020336b010000000000001001a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481eeffffffff0019",
+      "why": "Count 2 with one record: Count x 38 exceeds the bytes after the header"
+    },
+    {
+      "id": "brc223.reject.announce-extension-length",
+      "clause": "ANNOUNCE",
+      "kind": "announce",
+      "hex": "e3e1f3e802bf500300000000000100000123456789abcdefffc6762020336b010000000000001001a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481eeffffffff00190100160101060023d320010db80000000000000000000000",
+      "why": "the record's ExtLen runs past the end of the datagram"
+    },
+    {
+      "id": "brc223.reject.ack-body-short",
+      "clause": "ACK",
+      "kind": "ack",
+      "hex": "e3e1f3e802bf520000000000000100000123456789abcdefffc6762020336b01000000000000100100000000000010010000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e",
+      "why": "result 0 with 99 bytes: the body is not whole"
+    },
+    {
+      "id": "brc223.reject.ack-statuses",
+      "clause": "ACK",
+      "kind": "ack",
+      "hex": "e3e1f3e802bf520000000000000200000123456789abcdefffc6762020336b01000000000000100100000000000010010000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e1000008000",
+      "why": "Count 2 with one status"
+    }
+  ]
+}

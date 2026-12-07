@@ -31,5 +31,40 @@ transaction, an Atomic BEEF object and a block header from the laboratory's
 regtest chain. It asserts the header bytes the BRC examples print before it
 writes anything.
 
+## Multicast topic interest vectors
+
+[`multicast-interest-v1.json`](multicast-interest-v1.json) is a conformance
+corpus for the Multicast Topic Interest Protocol, the control protocol a host
+uses to tell the next hop which topics it wants. The text is proposed as
+BRC-223 (BRCs pull request 391, commit `8c1a7f4d`); it is not merged, so the
+corpus names the proposal and not a published standard.
+
+| Vectors | Clause | Covers |
+| --- | --- | --- |
+| `brc223.header.every-field` | Header | Every header field at its offset: the text's test vector 1 |
+| `brc223.announce.*` | ANNOUNCE, Extensions | One record with a delivery address (test vector 2), an empty ANNOUNCE, a withdrawal with a set and a message extension |
+| `brc223.digest.*` | DIGEST | First contact, a refresh over three topics, the end of a replay, a probe |
+| `brc223.ack.*` | ACK, Statuses | The answer of test vector 2, the token and version answers (header alone), a mismatch, an answer carrying a scope and two statuses |
+| `brc223.resync.every-sender` | RESYNC | The header alone |
+| `brc223.scope.list` | Delivered Scope | List form, ScopeGen and a topic's group: test vector 3 |
+| `brc223.delivery.unicast-records-ipv6` | Delivery Addresses | A unicast IPv6 address for delivery records |
+| `invalid` | Header, messages | Nine datagrams every decoder must reject |
+
+The same two-oracle rule applies:
+
+- **Reference**: `cd tpnil/interest-vectors && go run . check ../vectors/multicast-interest-v1.json`
+  decodes every datagram with shard-common v0.29.0, compares each field with
+  the corpus, encodes the message again and requires the same bytes.
+  `go run . gen` regenerates the corpus. It is its own Go module because the
+  rest of this repository pins an earlier shard-common.
+- **Independent**: `node tpnil/vectors/verify-interest.mjs tpnil/vectors/multicast-interest-v1.json`
+  decodes from the layouts in the text alone and recomputes every TopicID
+  (SHA-256 of the name), set digest (XOR of the held TopicIDs), ScopeGen
+  (CRC-32C of the scope value) and group. It holds the text's three printed
+  vectors as constants and requires the corpus to carry exactly those bytes.
+
+The corpus covers the wire grammar only. Sessions, replay, expiry and relay
+behavior are tested in shard-common's `interest` package.
+
 Copyright 2026 Lightweb Inc. (https://lightweb.net). Licensed under the Apache
 License, Version 2.0.
