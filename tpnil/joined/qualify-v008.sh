@@ -3,6 +3,10 @@
 # byte identity by itself, with the fixture frozen before the system starts
 # and the judgment made by an observer outside the fabric's own components.
 #
+# TPNIL's own run of this assertion is infra/isi5/v008/run.sh in
+# p2ppsr/interop, judged by its verify.py. This script is the same assertion
+# from this repository, judged by ../observer/tx-lane.mjs, a second oracle.
+#
 #   tpnil/joined/qualify-v008.sh [WORK]          (default WORK=$HOME/tpnil-joined)
 #
 # Order of the run:
@@ -11,9 +15,9 @@
 #      processor stays up: the fixture spends a coinbase output of its regtest
 #      chain, so the chain has to exist before the fixture can.
 #   2. Mint one Extended Format transaction, write its bytes to
-#      fixture.ef.bin, and write the plan, which binds that file and the
-#      laboratory's observer script by SHA-256 and states the byte count and
-#      the time of the freeze.
+#      fixture.ef.bin, and write the plan, which binds that file by SHA-256
+#      and states the byte count and the time of the freeze. The observer is
+#      part of the pinned source commit.
 #   3. Start Broadcaster (fabric-only), Merkle Service, the fabric and the
 #      bridges.
 #   4. Run the plan with TPNIL's runner (v008/observe.sh is its command),
@@ -27,9 +31,8 @@
 #
 #   RUNNER_ID              the runner identity TPNIL records (required)
 #   MULTICAST_TEST_COMMIT  this repository's commit holding v008/observe.sh (required)
-#   TPNIL_ROOT             a checkout of p2ppsr/interop that holds
-#                          scripts/isi5-observe-tx-lane.mjs; default: a clone
-#                          at TPNIL_COMMIT under WORK
+#   TPNIL_ROOT             a checkout of p2ppsr/interop, for its runner;
+#                          default: a clone at TPNIL_COMMIT under WORK
 set -uo pipefail
 
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
@@ -37,7 +40,7 @@ WORK=${1:-$HOME/tpnil-joined}
 WORK=$(mkdir -p -- "$WORK" && CDPATH= cd -- "$WORK" && pwd) || { echo "qualify-v008.sh: cannot use ${1:-$HOME/tpnil-joined} as WORK" >&2; exit 1; }
 RID=${RUNNER_ID:?set RUNNER_ID to the runner identity TPNIL records, for example "Example Laboratory, operator A. Operator"}
 MULTICAST_TEST_COMMIT=${MULTICAST_TEST_COMMIT:?set MULTICAST_TEST_COMMIT to the commit of this repository that holds v008/observe.sh}
-TPNIL_COMMIT=${TPNIL_COMMIT:-}
+TPNIL_COMMIT=${TPNIL_COMMIT:-86a20b400de5acf71e95d9df006d10be417c0c68}
 RUN=$WORK/runs/v008-$(date -u +%Y%m%dT%H%M%SZ)
 FIX=$WORK/bin/fixture
 RPC=http://127.0.0.1:9292
@@ -53,13 +56,12 @@ command -v node >/dev/null && command -v go >/dev/null && command -v tcpdump >/d
 if [ -n "${TPNIL_ROOT:-}" ]; then
 	TPNIL_ROOT=$(CDPATH= cd -- "$TPNIL_ROOT" && pwd) || die "TPNIL_ROOT is not a directory"
 else
-	[ -n "$TPNIL_COMMIT" ] || die "set TPNIL_COMMIT (a p2ppsr/interop commit holding the observer) or TPNIL_ROOT"
 	TPNIL_ROOT=$WORK/tpnil
 	[ -d "$TPNIL_ROOT/.git" ] || git clone -q https://github.com/p2ppsr/interop.git "$TPNIL_ROOT"
 	git -C "$TPNIL_ROOT" fetch -q origin && git -C "$TPNIL_ROOT" -c advice.detachedHead=false checkout -q "$TPNIL_COMMIT" || die "TPNIL checkout"
 fi
-OBSERVER=$TPNIL_ROOT/scripts/isi5-observe-tx-lane.mjs
-[ -f "$OBSERVER" ] || die "no observer at $OBSERVER"
+[ -f "$TPNIL_ROOT/bin/tpnil.mjs" ] || die "no TPNIL runner at $TPNIL_ROOT"
+OBSERVER=$HERE/../observer/tx-lane.mjs
 
 project() { sudo -n docker ps -a --filter "label=com.docker.compose.project=$1" --format '{{.Names}}' | sort | tr '\n' ' '; }
 SYSTEM="$(project broadcaster)$(project tpnil-fabric)"
@@ -96,10 +98,9 @@ chmod 444 "$RUN/fixture.ef.bin"
 FROZEN_AT=$(date -u +%FT%TZ)
 EF_SHA=$(sha256sum < "$RUN/fixture.ef.bin" | cut -d' ' -f1)
 EF_BYTES=$(wc -c < "$RUN/fixture.ef.bin" | tr -d ' ')
-OBSERVER_SHA=$(sha256sum < "$OBSERVER" | cut -d' ' -f1)
-python3 -I - "$RUN/plan.json" "$MULTICAST_TEST_COMMIT" "$EF_SHA" "$EF_BYTES" "$OBSERVER_SHA" "$FROZEN_AT" "$SYSTEM" <<'PY' || die "plan not written"
+python3 -I - "$RUN/plan.json" "$MULTICAST_TEST_COMMIT" "$EF_SHA" "$EF_BYTES" "$FROZEN_AT" "$SYSTEM" <<'PY' || die "plan not written"
 import json, sys
-out, commit, ef_sha, ef_bytes, observer_sha, frozen_at, system = sys.argv[1:8]
+out, commit, ef_sha, ef_bytes, frozen_at, system = sys.argv[1:7]
 plan = {
     "schemaVersion": "1.0.0",
     "id": "ISI5-JOINED-PORTABLE-V008-TX-LANE-IDENTITY",
@@ -108,7 +109,7 @@ plan = {
     "environment": {
         "TPNIL_TX_FIXTURE_EF": "${PLAN_ROOT}/fixture.ef.bin",
         "TPNIL_FIXTURE_FROZEN_AT": frozen_at,
-        "TPNIL_TX_LANE_OBSERVER": "${LAB_ROOT}/scripts/isi5-observe-tx-lane.mjs",
+        "TPNIL_TX_LANE_OBSERVER": "${SOURCE_ROOT}/tpnil/observer/tx-lane.mjs",
         "TPNIL_BROADCASTER_URL": "http://127.0.0.1:8080",
         "TPNIL_TX_LANE_IFACE": "brtpnil0",
         "TPNIL_TX_LANE_PORT": "8725",
@@ -121,8 +122,6 @@ plan = {
     "inputs": [
         {"environment": "TPNIL_TX_FIXTURE_EF", "sha256": ef_sha,
          "purpose": f"The Extended Format transaction handed to BSV Broadcaster: {ef_bytes} bytes, frozen at {frozen_at}, before the system started."},
-        {"environment": "TPNIL_TX_LANE_OBSERVER", "sha256": observer_sha,
-         "purpose": "The laboratory's transaction-lane observer, which reassembles the passive capture and compares it with the fixture's byte count and SHA-256."},
     ],
     "command": ["bash", "tpnil/joined/v008/observe.sh"],
     "timeoutSeconds": 600,

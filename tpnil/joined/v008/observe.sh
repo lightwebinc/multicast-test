@@ -3,13 +3,13 @@
 # outside the fabric's own components. This is the command of the plan that
 # qualify-v008.sh writes.
 #
-# The judgment uses only standard tools and the laboratory's observer:
+# The judgment uses only standard tools and the observer:
 #
 #   sha256sum, wc   the expected digest and byte count, from the frozen input
 #   tcpdump         a passive capture between the delivery edge and the
 #                   processor bridge
 #   curl            the submission to BSV Broadcaster
-#   TPNIL_TX_LANE_OBSERVER   the laboratory's script: reassembles the capture
+#   TPNIL_TX_LANE_OBSERVER   this repository's ../../observer/tx-lane.mjs: reassembles the capture
 #                   and compares it with the expected count and digest
 #
 # No fabric component's own check decides the result. The processor bridge's
@@ -18,7 +18,7 @@
 # Environment (all set by the plan):
 #   TPNIL_TX_FIXTURE_EF          the frozen Extended Format transaction, binary
 #   TPNIL_FIXTURE_FROZEN_AT      when it was frozen, RFC 3339 UTC
-#   TPNIL_TX_LANE_OBSERVER       the observer script
+#   TPNIL_TX_LANE_OBSERVER       the observer script (tpnil/observer/tx-lane.mjs)
 #   TPNIL_BROADCASTER_URL        BSV Broadcaster's API
 #   TPNIL_TX_LANE_IFACE          host interface of the fabric network
 #   TPNIL_TX_LANE_PORT           the transaction lane's TCP port
