@@ -8,9 +8,10 @@
 # standing:    p2p datahub discovery on; Merkle Service bootstraps from the
 #              regtest processor's libp2p peer (its own source).
 # fabric-only: discovery off and the p2p client stopped, so the facade is
-#              Broadcaster's only datahub; Merkle Service's bootstrap peer refuses
-#              (loopback port 1), so it holds no peer and its announcements come
-#              from the proof bridge alone.
+#              Broadcaster's only datahub; its watchdog off, so no block is
+#              reprocessed from the processor directly; Merkle Service's
+#              bootstrap peer refuses (loopback port 1), so it holds no peer
+#              and its announcements come from the proof bridge alone.
 # The processor (processor/up.sh) must be up first. Re-running with the other
 # mode recreates only the services whose configuration changed.
 set -euo pipefail
@@ -45,7 +46,7 @@ mkdir -p "$CFG" && chmod 700 "$CFG"
 [ -s "$CFG/callback-token" ] || (umask 077 && openssl rand -hex 24 > "$CFG/callback-token")
 render() {
 	sed -e "s|@CALLBACK_TOKEN@|$(cat "$CFG/callback-token")|" -e "s|@FACADE_URL@|$FACADE_URL|" \
-		-e "s|@DISCOVERY@|$1|" -e "s|@TERANODE_PEER@|$TERANODE_PEER|" "$HERE/config.yaml.in"
+		-e "s|@DISCOVERY@|$1|" -e "s|@WATCHDOG@|$1|" -e "s|@TERANODE_PEER@|$TERANODE_PEER|" "$HERE/config.yaml.in"
 }
 (umask 077 && render true > "$CFG/standing.yaml" && render false > "$CFG/fabric-only.yaml")
 chmod 644 "$CFG/standing.yaml" "$CFG/fabric-only.yaml"   # read by the container user
