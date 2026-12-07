@@ -107,6 +107,17 @@ repetition directories.
 
 ## Notes
 
+- The processor bridge publishes nothing for its first 45 seconds
+  (`-submitter-grace`) and does not keep what it is notified of meanwhile. A
+  block mined in that window never crosses the fabric: let the fabric run for
+  a minute before a run mines.
+- BSV Broadcaster's watchdog has Merkle Service reprocess a block left
+  unfinished for two minutes, from the processor's own data source, which the
+  chain tracker learns over a libp2p link of its own. The fabric-only
+  configuration turns the watchdog off (`watchdog.enabled: false`), so a proof
+  there can only have come through the fabric. The standing configuration
+  keeps it on.
+
 - The processor's RPC service is bound to loopback and uses the fixed
   regtest-only credentials `tpnil` / `tpnil-regtest-only`, as TPNIL's own
   Teranode profile does, because plans record them.

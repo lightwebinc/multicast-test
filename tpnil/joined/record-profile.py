@@ -40,6 +40,7 @@ cfg = open(cfg_path, "rb").read()
 text = cfg.decode()
 disc = re.search(r"^\s*datahub_discovery:\s*(\S+)\s*$", text, re.M)
 urls = re.search(r"^datahub_urls:\n((?:\s+-\s+\S+\n)+)", text, re.M)
+watchdog = re.search(r"^watchdog:\n\s+enabled:\s*(\S+)\s*$", text, re.M)
 if not disc or disc.group(1) not in ("true", "false") or not urls:
     sys.exit("record-profile: datahub settings not found in the mounted configuration")
 
@@ -73,6 +74,7 @@ profile = {
         "datahubURLs": re.findall(r"-\s+(\S+)", urls.group(1)),
         "configSha256": hashlib.sha256(cfg).hexdigest(),
         "p2pClientRunning": docker("inspect", p2p, "--format", "{{.State.Running}}") == "true",
+        "watchdogEnabled": watchdog is not None and watchdog.group(1) == "true",
     },
     "merkleService": {
         "bootstrapPeers": env.get("P2P_BOOTSTRAP_PEERS", ""),
