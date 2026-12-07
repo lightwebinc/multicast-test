@@ -31,7 +31,8 @@ engine and MongoDB store unmodified. It serves BRC-22 `/submit` and BRC-24
 
 ## Running
 
-Requirements: Linux/amd64, Docker with Compose, `tcpdump`, about 12 GB of
+Requirements: Linux/amd64, Docker Engine 28.1 or later with Compose (the
+fabric names its container interfaces), `tcpdump`, about 12 GB of
 memory free, passwordless `sudo`, TPNIL's Node.js version and Go 1.27.4.
 
 ```sh
@@ -60,23 +61,29 @@ verifying every bundle offline:
 
 ## V008 by itself, with an outside observer
 
-`qualify-v008.sh` runs one assertion: the transaction lane delivers the
-fixture's Extended Format bytes, once, unchanged.
+TPNIL runs this assertion itself: `infra/isi5/v008/run.sh` in
+[p2ppsr/interop](https://github.com/p2ppsr/interop) starts this configuration,
+captures the transaction lane and judges it with its own verifier (Python and
+TShark). Its retained runs are the independent ones.
+
+`qualify-v008.sh` here is the same assertion from this repository, judged by
+[`../observer/tx-lane.mjs`](../observer/), a second oracle that shares no code
+with TPNIL's verifier: the transaction lane delivers the fixture's Extended
+Format bytes, once, unchanged.
 
 ```sh
 RUNNER_ID="Example Laboratory, operator A. Operator" \
 MULTICAST_TEST_COMMIT=<this repository's commit> \
-TPNIL_COMMIT=<p2ppsr/interop commit holding scripts/isi5-observe-tx-lane.mjs> \
   tpnil/joined/qualify-v008.sh "$WORK"
 ```
 
 | Step | What happens |
 | --- | --- |
 | Stop | Broadcaster, Merkle Service, the fabric and the bridges stop. The processor stays up, because the fixture spends a coinbase output of its regtest chain |
-| Freeze | One transaction is minted and written as `fixture.ef.bin`. The plan binds that file and the laboratory's observer script by SHA-256, and states the byte count and the time |
+| Freeze | One transaction is minted and written as `fixture.ef.bin`. The plan binds that file by SHA-256 and states the byte count and the time |
 | Start | The system starts in the fabric-only configuration. The run checks that every container started after the freeze |
 | Observe | `tcpdump` captures TCP segments to the processor bridge's lane port on the fabric network's host bridge. `curl` submits the fixture to Broadcaster. The capture runs 20 s past the first delivery |
-| Judge | TPNIL's `scripts/isi5-observe-tx-lane.mjs` reassembles the capture and compares it with the byte count and SHA-256 that `wc` and `sha256sum` give for the frozen file. `sha256sum` and `cmp` check the decoded payload again, and the connection's source must be an address of the delivery edge |
+| Judge | The observer reassembles the capture and compares it with the byte count and SHA-256 that `wc` and `sha256sum` give for the frozen file. `sha256sum` and `cmp` check the decoded payload again, and the connection's source must be an address of the delivery edge |
 | Negative control | The same capture with one payload byte changed must be rejected by the same observer |
 
 | Outcome | Meaning |
@@ -91,8 +98,12 @@ beside it as an accompanying event. The run's output carries the capture and
 the decoded payload in base64, so the bundle replays offline:
 
 ```sh
-tpnil/joined/v008/replay.sh BUNDLE path/to/interop/scripts/isi5-observe-tx-lane.mjs OUT
+tpnil/joined/v008/replay.sh BUNDLE
 ```
+
+To compare the two oracles on a run TPNIL retained, give
+[`../observer/cross-check.sh`](../observer/cross-check.sh) one of its
+repetition directories.
 
 ## Notes
 

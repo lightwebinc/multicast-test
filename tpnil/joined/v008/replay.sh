@@ -1,17 +1,17 @@
 #!/bin/bash
-# replay.sh: re-run the laboratory's observer offline on the capture a V008
+# replay.sh: re-run the observer offline on the capture a V008
 # bundle retains, and repeat the one-byte negative control.
 #
-#   tpnil/joined/v008/replay.sh BUNDLE OBSERVER [OUT-DIR]
+#   tpnil/joined/v008/replay.sh BUNDLE [OBSERVER [OUT-DIR]]
 #
 # BUNDLE is the directory TPNIL's runner wrote (record.json and objects/).
-# OBSERVER is the laboratory's scripts/isi5-observe-tx-lane.mjs. The capture,
+# OBSERVER defaults to this repository's tpnil/observer/tx-lane.mjs. The capture,
 # the frozen fixture, the lane port and the bridge addresses all come from the
 # bundle; nothing else is read. With OUT-DIR, the capture and the decoded
 # payload are left there as files.
 set -euo pipefail
-BUNDLE=${1:?usage: replay.sh BUNDLE OBSERVER [OUT-DIR]}
-OBSERVER=${2:?usage: replay.sh BUNDLE OBSERVER [OUT-DIR]}
+BUNDLE=${1:?usage: replay.sh BUNDLE [OBSERVER [OUT-DIR]]}
+OBSERVER=${2:-$(CDPATH='' cd -- "$(dirname -- "$0")/../../observer" && pwd)/tx-lane.mjs}
 OUT=${3:-$(mktemp -d)}
 mkdir -p "$OUT"
 python3 -I - "$BUNDLE" "$OUT" <<'PY'
