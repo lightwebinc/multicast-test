@@ -115,6 +115,7 @@
           "1001",
           "10fe"
         ],
+        "receiverForm": true,
         "scopeGen": "89b344fc",
         "shardBits": 8
       },
@@ -129,7 +130,8 @@
         "address": "2001:db8::10",
         "encoding": 1,
         "kind": 1,
-        "port": 9171
+        "port": 9171,
+        "source": ""
       },
       "hex": "0101060023d320010db8000000000000000000000010"
     },
@@ -202,7 +204,8 @@
         "token": "0000000000000000",
         "version": 0
       },
-      "hex": "e3e1f3e802bf510000000000000000000123456789abcdef00000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      "hex": "e3e1f3e802bf510000000000000000000123456789abcdef00000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "heldTopics": []
     },
     {
       "id": "brc223.digest.refresh-three-topics",
@@ -267,7 +270,8 @@
         "token": "ffc6762020336b01",
         "version": 0
       },
-      "hex": "e3e1f3e802bf510300000000000000000123456789abcdefffc6762020336b010000000000001007000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      "hex": "e3e1f3e802bf510300000000000000000123456789abcdefffc6762020336b010000000000001007000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "heldTopics": []
     },
     {
       "id": "brc223.ack.token",
@@ -390,6 +394,208 @@
         "version": 0
       },
       "hex": "e3e1f3e802bf53000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "brc223.announce.message-area-delivery",
+      "clause": "ANNOUNCE; Extensions; Delivery Addresses",
+      "kind": "announce",
+      "fields": {
+        "count": 2,
+        "extensions": [
+          {
+            "type": 1,
+            "valueHex": "0101060023d320010db8000000000000000000000010"
+          }
+        ],
+        "flags": 0,
+        "hops": 0,
+        "records": [
+          {
+            "extensions": [],
+            "lifetime": 300,
+            "topicId": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee"
+          },
+          {
+            "extensions": [
+              {
+                "type": 1,
+                "valueHex": "0101040023d3c000020a"
+              }
+            ],
+            "lifetime": 300,
+            "topicId": "009d2ada6bba2ba1a905f60852690b0f8451b61aa3e66211e802f9fc42d477a2"
+          }
+        ],
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000001009",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf500000000000000200000123456789abcdefffc6762020336b010000000000001009a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c0000009d2ada6bba2ba1a905f60852690b0f8451b61aa3e66211e802f9fc42d477a20000012c000d01000a0101040023d3c000020a0100160101060023d320010db8000000000000000000000010"
+    },
+    {
+      "id": "brc223.announce.record-area-does-not-parse",
+      "clause": "Extensions, the critical bit",
+      "kind": "announce",
+      "fields": {
+        "count": 2,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "records": [
+          {
+            "extensions": null,
+            "lifetime": 300,
+            "topicId": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee"
+          },
+          {
+            "extensions": [],
+            "lifetime": 300,
+            "topicId": "009d2ada6bba2ba1a905f60852690b0f8451b61aa3e66211e802f9fc42d477a2"
+          }
+        ],
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "000000000000100a",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf500000000000000200000123456789abcdefffc6762020336b01000000000000100aa34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c000401001601009d2ada6bba2ba1a905f60852690b0f8451b61aa3e66211e802f9fc42d477a20000012c0000"
+    },
+    {
+      "id": "brc223.scope.bitmap",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "fields": {
+        "all": false,
+        "containsTmExample": false,
+        "domain": 1,
+        "generationId": "02000000000000000000000000000000",
+        "groupOfTmExample": "100a",
+        "groups": [
+          "1000",
+          "1003",
+          "100f"
+        ],
+        "receiverForm": true,
+        "scopeGen": "799498d9",
+        "shardBits": 4
+      },
+      "hex": "010402000200000000000000000000000000000000020980"
+    },
+    {
+      "id": "brc223.scope.all",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "fields": {
+        "all": true,
+        "containsTmExample": true,
+        "domain": 1,
+        "generationId": "01000000000000000000000000000000",
+        "groupOfTmExample": "10a3",
+        "groups": [],
+        "receiverForm": true,
+        "scopeGen": "3e1c826f",
+        "shardBits": 8
+      },
+      "hex": "01080100010000000000000000000000000000000000"
+    },
+    {
+      "id": "brc223.scope.zero-bits",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "fields": {
+        "all": false,
+        "containsTmExample": true,
+        "domain": 1,
+        "generationId": "03000000000000000000000000000000",
+        "groupOfTmExample": "1000",
+        "groups": [
+          "1000"
+        ],
+        "receiverForm": true,
+        "scopeGen": "07ac0aab",
+        "shardBits": 0
+      },
+      "hex": "0100020003000000000000000000000000000000000101"
+    },
+    {
+      "id": "brc223.scope.empty-list",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "fields": {
+        "all": false,
+        "containsTmExample": false,
+        "domain": 1,
+        "generationId": "01000000000000000000000000000000",
+        "groupOfTmExample": "10a3",
+        "groups": [],
+        "receiverForm": true,
+        "scopeGen": "095f75d2",
+        "shardBits": 8
+      },
+      "hex": "01080000010000000000000000000000000000000000"
+    },
+    {
+      "id": "brc223.scope.list-where-a-bitmap-is-shorter",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "fields": {
+        "all": false,
+        "containsTmExample": false,
+        "domain": 1,
+        "generationId": "09000000000000000000000000000000",
+        "groupOfTmExample": "100a",
+        "groups": [
+          "1000",
+          "1003",
+          "100f"
+        ],
+        "receiverForm": false,
+        "scopeGen": "",
+        "shardBits": 4
+      },
+      "hex": "0104000009000000000000000000000000000000000310001003100f"
+    },
+    {
+      "id": "brc223.delivery.unicast-records-ipv4",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "fields": {
+        "address": "192.0.2.10",
+        "encoding": 1,
+        "kind": 1,
+        "port": 9171,
+        "source": ""
+      },
+      "hex": "0101040023d3c000020a"
+    },
+    {
+      "id": "brc223.delivery.multicast-frames-ipv6",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "fields": {
+        "address": "ff05::b",
+        "encoding": 2,
+        "kind": 2,
+        "port": 9001,
+        "source": ""
+      },
+      "hex": "020206002329ff05000000000000000000000000000b"
+    },
+    {
+      "id": "brc223.delivery.source-specific-ipv4",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "fields": {
+        "address": "232.1.1.1",
+        "encoding": 2,
+        "kind": 3,
+        "port": 9001,
+        "source": "192.0.2.1"
+      },
+      "hex": "030204002329e8010101c0000201"
     }
   ],
   "invalid": [
@@ -399,6 +605,13 @@
       "kind": "resync",
       "hex": "e3e1f3e802bf530000000000000000000000000000000000000000000000000000000000000000",
       "why": "39 bytes: shorter than the header"
+    },
+    {
+      "id": "brc223.reject.long",
+      "clause": "Transport",
+      "kind": "announce",
+      "hex": "e3e1f3e802bf500000000000000000000123456789abcdefffc6762020336b0100000000000010020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "why": "1,233 bytes: longer than a message may be"
     },
     {
       "id": "brc223.reject.magic",
@@ -432,29 +645,176 @@
       "id": "brc223.reject.announce-count",
       "clause": "ANNOUNCE",
       "kind": "announce",
-      "hex": "e3e1f3e802bf500300000000000200000123456789abcdefffc6762020336b010000000000001001a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481eeffffffff0019",
-      "why": "Count 2 with one record: Count x 38 exceeds the bytes after the header"
+      "hex": "e3e1f3e802bf500000000000000200000123456789abcdefffc6762020336b010000000000001001a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c0000",
+      "why": "Count 2 with one whole record and nothing after it"
     },
     {
       "id": "brc223.reject.announce-extension-length",
       "clause": "ANNOUNCE",
       "kind": "announce",
       "hex": "e3e1f3e802bf500300000000000100000123456789abcdefffc6762020336b010000000000001001a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481eeffffffff00190100160101060023d320010db80000000000000000000000",
-      "why": "the record's ExtLen runs past the end of the datagram"
+      "why": "the record's ExtLen runs one byte past the end of the datagram"
     },
     {
       "id": "brc223.reject.ack-body-short",
       "clause": "ACK",
       "kind": "ack",
-      "hex": "e3e1f3e802bf520000000000000100000123456789abcdefffc6762020336b01000000000000100100000000000010010000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e",
-      "why": "result 0 with 99 bytes: the body is not whole"
+      "hex": "e3e1f3e802bf520000000000000000000123456789abcdefffc6762020336b01000000000000100100000000000010010000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e",
+      "why": "result 0, Count 0 and 99 bytes: the body is not whole"
     },
     {
       "id": "brc223.reject.ack-statuses",
       "clause": "ACK",
       "kind": "ack",
-      "hex": "e3e1f3e802bf520000000000000200000123456789abcdefffc6762020336b01000000000000100100000000000010010000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e1000008000",
-      "why": "Count 2 with one status"
+      "hex": "e3e1f3e802bf520000000000000100000123456789abcdefffc6762020336b01000000000000100100000000000010010000000100000000a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000001e0000012c00000e10",
+      "why": "Count 1 with a whole body and no status"
+    },
+    {
+      "id": "brc223.reject.scope.short",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "010800000900000000000000000000000000000000",
+      "why": "21 bytes: shorter than the fixed part"
+    },
+    {
+      "id": "brc223.reject.scope.domain",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "0f040100090000000000000000000000000000000000",
+      "why": "domain 0x0F"
+    },
+    {
+      "id": "brc223.reject.scope.shard-bits",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "01100100090000000000000000000000000000000000",
+      "why": "ShardBits 16"
+    },
+    {
+      "id": "brc223.reject.scope.shard-bits-domain-0",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "000d0100090000000000000000000000000000000000",
+      "why": "ShardBits 13 on domain 0x0"
+    },
+    {
+      "id": "brc223.reject.scope.past-the-planes",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "0e0d0100090000000000000000000000000000000000",
+      "why": "domain 0x0E at 13 bits ends past 0xF800"
+    },
+    {
+      "id": "brc223.reject.scope.all-with-groups",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "010801000900000000000000000000000000000000011001",
+      "why": "All with N 1 and a group"
+    },
+    {
+      "id": "brc223.reject.scope.list-length",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "010800000900000000000000000000000000000000021001",
+      "why": "N 2 with one group"
+    },
+    {
+      "id": "brc223.reject.scope.list-descending",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "0108000009000000000000000000000000000000000210fe1001",
+      "why": "groups 0x10FE, 0x1001"
+    },
+    {
+      "id": "brc223.reject.scope.list-duplicate",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "0108000009000000000000000000000000000000000210011001",
+      "why": "group 0x1001 twice"
+    },
+    {
+      "id": "brc223.reject.scope.list-outside-the-plane",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "010800000900000000000000000000000000000000011100",
+      "why": "group 0x1100 at 8 bits on domain 0x1"
+    },
+    {
+      "id": "brc223.reject.scope.bitmap-length",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "0104020009000000000000000000000000000000000101",
+      "why": "a 1-byte bitmap at 4 bits, which needs 2"
+    },
+    {
+      "id": "brc223.reject.scope.bitmap-past-the-width",
+      "clause": "Delivered Scope",
+      "kind": "scope",
+      "hex": "0102020009000000000000000000000000000000000120",
+      "why": "bit 5 set at 2 bits"
+    },
+    {
+      "id": "brc223.reject.delivery.short",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0101060023d320010db80000000000000000000000",
+      "why": "an IPv6 address of 15 bytes"
+    },
+    {
+      "id": "brc223.reject.delivery.trailing",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0101060023d320010db800000000000000000000001000",
+      "why": "one byte after the address"
+    },
+    {
+      "id": "brc223.reject.delivery.kind",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0401060023d320010db8000000000000000000000010",
+      "why": "kind 4"
+    },
+    {
+      "id": "brc223.reject.delivery.family",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0101050023d320010db8000000000000000000000010",
+      "why": "family 5"
+    },
+    {
+      "id": "brc223.reject.delivery.unicast-to-a-group",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0101060023d3ff05000000000000000000000000000b",
+      "why": "kind 1 with a multicast address"
+    },
+    {
+      "id": "brc223.reject.delivery.unicast-unspecified",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0101060023d300000000000000000000000000000000",
+      "why": "kind 1 with the unspecified address"
+    },
+    {
+      "id": "brc223.reject.delivery.multicast-to-a-host",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0201060023d320010db8000000000000000000000010",
+      "why": "kind 2 with a unicast address"
+    },
+    {
+      "id": "brc223.reject.delivery.source-missing",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0301060023d3ff05000000000000000000000000000b",
+      "why": "kind 3 with no Source"
+    },
+    {
+      "id": "brc223.reject.delivery.source-is-a-group",
+      "clause": "Delivery Addresses",
+      "kind": "delivery",
+      "hex": "0301060023d3ff05000000000000000000000000000bff05000000000000000000000000000b",
+      "why": "kind 3 with a multicast Source"
     }
   ]
 }

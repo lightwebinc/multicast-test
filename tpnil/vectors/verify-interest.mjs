@@ -2,9 +2,11 @@
 // verify-interest.mjs is the independent half of the multicast topic interest
 // conformance corpus. It decodes every vector from the layouts in the BRC-223
 // text alone, with no code shared with the reference implementation and only
-// Node.js built-ins, recomputes every derived value (TopicID, set digest,
-// ScopeGen, a topic's group), holds the BRC's own printed test vectors as
-// constants, and requires every invalid input to be rejected.
+// Node.js built-ins, recomputes the derived values (each TopicID, the set
+// digest of every vector that states its held set, ScopeGen, a topic's group,
+// the form a receiver sends a scope in), holds the bytes of the BRC's own
+// three test vectors as constants, and requires every invalid input to be
+// rejected.
 //
 //   node tpnil/vectors/verify-interest.mjs tpnil/vectors/multicast-interest-v1.json
 //
@@ -13,7 +15,10 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 
-const fromHex = s => Buffer.from(s, 'hex');
+const fromHex = s => {
+  if (!/^([0-9a-f]{2})*$/.test(s)) throw new Error('not lower-case hex of whole bytes');
+  return Buffer.from(s, 'hex');
+};
 const toHex = b => Buffer.from(b).toString('hex');
 const sha256 = b => createHash('sha256').update(b).digest();
 const hex64 = v => v.toString(16).padStart(16, '0');
@@ -66,6 +71,7 @@ function crc32c(buf) {
 // "Header": 40 bytes.
 function header(buf) {
   need(buf.length >= 40, 'shorter than the 40-byte header');
+  need(buf.length <= 1232, 'longer than 1,232 bytes');
   need(buf.readUInt32BE(0) === 0xe3e1f3e8, 'network magic is not 0xE3E1F3E8');
   need(buf.readUInt16BE(4) === 0x02bf, 'ProtoVer is not 0x02BF');
   const type = buf[6];
@@ -76,14 +82,16 @@ function header(buf) {
   };
 }
 
-// "Extensions": Type 1, Length 2, Value; the run ends exactly at the end.
+// "Extensions": Type 1, Length 2, Value; the run ends exactly at the end. An
+// area that does not parse is null and the datagram stands: a receiver refuses
+// the records it applies to (status 0x05), and a sender ignores it in an ACK.
 function extensions(area) {
   const out = [];
   let o = 0;
   while (o < area.length) {
-    need(area.length - o >= 3, 'an extension header runs past its area');
+    if (area.length - o < 3) return null;
     const len = area.readUInt16BE(o + 1);
-    need(area.length - o - 3 >= len, 'an extension value runs past its area');
+    if (area.length - o - 3 < len) return null;
     out.push({ type: area[o], valueHex: toHex(area.subarray(o + 3, o + 3 + len)) });
     o += 3 + len;
   }
@@ -178,9 +186,13 @@ function scope(buf, topics) {
     }
   }
   const example = groupOf(domain, bits, topics.tm_example);
+  // "A receiver sends the list when its 2N bytes are no more than the bitmap's length, the bitmap otherwise."
+  const receiverForm = all ? !bitmap : (2 * groups.length <= Math.ceil(width / 8)) !== bitmap;
   return {
     domain, shardBits: bits, all, generationId: toHex(buf.subarray(4, 20)), groups: groups.map(hex16),
-    scopeGen: hex32(crc32c(buf) || 1), groupOfTmExample: hex16(example), containsTmExample: all || groups.includes(example),
+    // ScopeGen is the checksum of the value a receiver sends; a sender takes it from the ACK.
+    scopeGen: receiverForm ? hex32(crc32c(buf) || 1) : '',
+    groupOfTmExample: hex16(example), containsTmExample: all || groups.includes(example), receiverForm,
   };
 }
 
@@ -198,17 +210,25 @@ function ipv6Text(b) {
   return best < 0 ? part(words) : `${part(words.slice(0, best))}::${part(words.slice(best + bestLen))}`;
 }
 
+const multicast = a => a.length === 4 ? (a[0] & 0xf0) === 0xe0 : a[0] === 0xff;
+const addressText = a => a.length === 4 ? [...a].join('.') : ipv6Text(a);
+
 function delivery(buf) {
-  need(buf.length >= 10, 'shorter than the smallest value');
+  need(buf.length >= 6, 'shorter than the fixed part');
   const kind = buf[0], family = buf[2];
   need(kind >= 1 && kind <= 3, 'unknown kind');
   need(family === 4 || family === 6, 'unknown family');
   const size = family === 4 ? 4 : 16;
   need(buf.length === 6 + size * (kind === 3 ? 2 : 1), 'the value does not end where its fields do');
   const addr = buf.subarray(6, 6 + size);
-  const multicast = family === 4 ? (addr[0] & 0xf0) === 0xe0 : addr[0] === 0xff;
-  need(kind === 1 ? !multicast && addr.some(x => x !== 0) : multicast, 'the address does not suit the kind');
-  return { kind, encoding: buf[1], address: family === 4 ? [...addr].join('.') : ipv6Text(addr), port: buf.readUInt16BE(4) };
+  need(kind === 1 ? !multicast(addr) && addr.some(x => x !== 0) : multicast(addr), 'the address does not suit the kind');
+  let source = '';
+  if (kind === 3) {
+    const src = buf.subarray(6 + size);
+    need(!multicast(src), 'the Source is a multicast address');
+    source = addressText(src);
+  }
+  return { kind, encoding: buf[1], address: addressText(addr), port: buf.readUInt16BE(4), source };
 }
 
 const DECODERS = { announce, digest, ack, resync, scope, delivery };
@@ -241,19 +261,22 @@ for (const v of corpus.vectors) {
     }
     const got = DECODERS[v.kind](buf, corpus.topics);
     if (canon(got) !== canon(v.fields)) throw new Error(`fields differ:\n  decoded ${canon(got)}\n  corpus  ${canon(v.fields)}`);
-    if (v.heldTopics) {
+    if (Array.isArray(v.heldTopics)) {
       if (got.setCount !== v.heldTopics.length) throw new Error('SetCount is not the size of the held set');
       if (got.setDigest !== xor(v.heldTopics)) throw new Error('SetDigest is not the XOR of the held TopicIDs');
     }
     if (v.kind === 'ack' && got.body) {
-      const carried = got.extensions.find(e => e.type === 0x02);
+      const carried = (got.extensions || []).find(e => e.type === 0x02);
       if (carried) {
         const s = scope(fromHex(carried.valueHex), corpus.topics);
         if (s.scopeGen !== got.scopeGen) throw new Error('ScopeGen is not the CRC-32C of the scope carried');
       }
     }
     if (v.kind === 'announce') {
-      for (const r of got.records) for (const e of r.extensions) if (e.type === 0x01) delivery(fromHex(e.valueHex));
+      // Every delivery address carried, in a record's area or the message's, must parse.
+      for (const area of [got.extensions, ...got.records.map(r => r.extensions)]) {
+        for (const e of area || []) if (e.type === 0x01) delivery(fromHex(e.valueHex));
+      }
     }
     if (v.id === 'brc223.scope.list' && (got.scopeGen !== PRINTED_SCOPE_GEN || got.groupOfTmExample !== PRINTED_GROUP_OF_TM_EXAMPLE || got.containsTmExample)) {
       throw new Error('ScopeGen or the group of tm_example is not what the BRC text prints');

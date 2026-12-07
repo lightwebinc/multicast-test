@@ -42,29 +42,47 @@ corpus names the proposal and not a published standard.
 | Vectors | Clause | Covers |
 | --- | --- | --- |
 | `brc223.header.every-field` | Header | Every header field at its offset: the text's test vector 1 |
-| `brc223.announce.*` | ANNOUNCE, Extensions | One record with a delivery address (test vector 2), an empty ANNOUNCE, a withdrawal with a set and a message extension |
+| `brc223.announce.*` | ANNOUNCE, Extensions | One record with a delivery address (test vector 2), an empty ANNOUNCE, a withdrawal with a set and a message extension, a default address in the message area, a record whose extension area does not parse |
 | `brc223.digest.*` | DIGEST | First contact, a refresh over three topics, the end of a replay, a probe |
 | `brc223.ack.*` | ACK, Statuses | The answer of test vector 2, the token and version answers (header alone), a mismatch, an answer carrying a scope and two statuses |
 | `brc223.resync.every-sender` | RESYNC | The header alone |
-| `brc223.scope.list` | Delivered Scope | List form, ScopeGen and a topic's group: test vector 3 |
-| `brc223.delivery.unicast-records-ipv6` | Delivery Addresses | A unicast IPv6 address for delivery records |
-| `invalid` | Header, messages | Nine datagrams every decoder must reject |
+| `brc223.scope.*` | Delivered Scope | The list of test vector 3 with its ScopeGen and a topic's group, a bitmap, every group, zero shard bits, an empty list, a list a sender must accept where a receiver would send a bitmap |
+| `brc223.delivery.*` | Delivery Addresses | Unicast IPv6 and IPv4, a multicast group, a source-specific group |
+| `invalid` | Transport, Header, messages, Delivered Scope, Delivery Addresses | 31 inputs every decoder must reject: 10 datagrams, 12 scope values, 9 delivery addresses. Each breaks one rule |
 
 The same two-oracle rule applies:
 
 - **Reference**: `cd tpnil/interest-vectors && go run . check ../vectors/multicast-interest-v1.json`
-  decodes every datagram with shard-common v0.29.0, compares each field with
-  the corpus, encodes the message again and requires the same bytes.
-  `go run . gen` regenerates the corpus. It is its own Go module because the
-  rest of this repository pins an earlier shard-common.
+  decodes every input with shard-common v0.29.0 and compares each field with
+  the corpus. It encodes each ANNOUNCE, DIGEST, ACK, RESYNC and delivery
+  address again and requires the same bytes, and builds each scope again to
+  say whether it is in the form a receiver sends. `go run . gen` regenerates
+  the corpus. It is its own Go module because the rest of this repository pins
+  an earlier shard-common.
 - **Independent**: `node tpnil/vectors/verify-interest.mjs tpnil/vectors/multicast-interest-v1.json`
-  decodes from the layouts in the text alone and recomputes every TopicID
-  (SHA-256 of the name), set digest (XOR of the held TopicIDs), ScopeGen
-  (CRC-32C of the scope value) and group. It holds the text's three printed
-  vectors as constants and requires the corpus to carry exactly those bytes.
+  decodes from the layouts in the text alone. It recomputes each TopicID
+  (SHA-256 of the name), the set digest of every vector that states its held
+  set (XOR of the TopicIDs), ScopeGen (CRC-32C of the scope value), a topic's
+  group and the form a receiver sends a scope in. It holds the bytes of the
+  text's three test vectors (four byte strings) as constants and requires the
+  corpus to carry exactly those.
 
-The corpus covers the wire grammar only. Sessions, replay, expiry and relay
-behavior are tested in shard-common's `interest` package.
+Limits, stated so the corpus is not read for more than it shows:
+
+- The field values of the vectors the text does not print come from the
+  reference encoders. The independent oracle shows that the text's layouts
+  decode those bytes to the same values; only the text's own vectors are
+  anchored to bytes printed outside both oracles.
+- It covers what a decoder accepts and rejects. What a receiver does with a
+  well-formed message (a zero SenderID, Hops in an ACK, the order of the
+  lifetimes, an IPv4-mapped address, trailing bytes after a token answer) and
+  all session behavior (replay, expiry, relays) are tested in shard-common's
+  `interest` package.
+- An extension area that does not parse does not make its datagram invalid:
+  the text refuses the records the area applies to. The corpus records such
+  an area as `null`.
+- ScopeGen is recorded only for a scope in the form a receiver sends. A
+  sender takes it from the ACK and never computes it.
 
 Copyright 2026 Lightweb Inc. (https://lightweb.net). Licensed under the Apache
 License, Version 2.0.
