@@ -43,6 +43,10 @@ urls = re.search(r"^datahub_urls:\n((?:\s+-\s+\S+\n)+)", text, re.M)
 watchdog = re.search(r"^watchdog:\n\s+enabled:\s*(\S+)\s*$", text, re.M)
 if not disc or disc.group(1) not in ("true", "false") or not urls:
     sys.exit("record-profile: datahub settings not found in the mounted configuration")
+# A configuration that does not state the watchdog setting leaves it to the
+# service's default, which this script cannot see: refuse to record one.
+if not watchdog or watchdog.group(1) not in ("true", "false"):
+    sys.exit("record-profile: watchdog setting not found in the mounted configuration")
 
 p2p = container("broadcaster", "p2p-client")
 merkle = container("broadcaster", "merkle-service")
@@ -74,7 +78,7 @@ profile = {
         "datahubURLs": re.findall(r"-\s+(\S+)", urls.group(1)),
         "configSha256": hashlib.sha256(cfg).hexdigest(),
         "p2pClientRunning": docker("inspect", p2p, "--format", "{{.State.Running}}") == "true",
-        "watchdogEnabled": watchdog is not None and watchdog.group(1) == "true",
+        "watchdogEnabled": watchdog.group(1) == "true",
     },
     "merkleService": {
         "bootstrapPeers": env.get("P2P_BOOTSTRAP_PEERS", ""),
