@@ -33,7 +33,7 @@ engine and MongoDB store unmodified. It serves BRC-22 `/submit` and BRC-24
 
 Requirements: Linux/amd64, Docker Engine 28.1 or later with Compose (the
 fabric names its container interfaces), `tcpdump`, about 12 GB of
-memory free, passwordless `sudo`, TPNIL's Node.js version and Go 1.27.4.
+memory free, passwordless `sudo`, TPNIL's Node.js version and Go 1.27.5.
 
 ```sh
 tpnil/joined/processor/up.sh "$WORK"

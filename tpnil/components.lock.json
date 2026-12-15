@@ -1,48 +1,48 @@
 {
   "schema": "lightweb-multicast-harness-components@1.0.0",
-  "toolchain": "go1.27.4",
+  "toolchain": "go1.27.5",
   "components": [
     {
       "name": "beef-generator",
       "repository": "https://github.com/lightwebinc/beef-generator.git",
-      "tag": "v0.2.6",
-      "commit": "db32af0dfd47fa4a7d4591a54e02802e284fa188"
+      "tag": "v0.2.7",
+      "commit": "2427edd1434bb260ce82c552ea63057517e46161"
     },
     {
       "name": "retry-endpoint",
       "repository": "https://github.com/lightwebinc/retry-endpoint.git",
-      "tag": "v1.21.0",
-      "commit": "b2bf171b070dade7f1230110eaebcffb9c8025ab"
+      "tag": "v1.21.2",
+      "commit": "cd36fbb3e92c5585d765a6e53f6001b0cc771ae9"
     },
     {
       "name": "shard-common",
       "repository": "https://github.com/lightwebinc/shard-common.git",
-      "tag": "v0.27.3",
-      "commit": "da39b4d51b9a4859b04be4731e5da88dd645e34a"
+      "tag": "v0.29.1",
+      "commit": "ceb54b589fb78075a3c9ea7c1a6738dce8e69e88"
     },
     {
       "name": "shard-listener",
       "repository": "https://github.com/lightwebinc/shard-listener.git",
-      "tag": "v1.37.3",
-      "commit": "9bbafba5958009f488f4f87822cc5301c1ec27c4"
+      "tag": "v1.38.1",
+      "commit": "03f48b62caa8ea8b743b49eb4809a402a397ba90"
     },
     {
       "name": "shard-manifest",
       "repository": "https://github.com/lightwebinc/shard-manifest.git",
-      "tag": "v0.4.8",
-      "commit": "f20c11845ee44a033157e96c98b7a7007e218860"
+      "tag": "v0.4.10",
+      "commit": "54c9cfd77ff26f00ea26f58cdfe0007f0db3a64f"
     },
     {
       "name": "shard-proxy",
       "repository": "https://github.com/lightwebinc/shard-proxy.git",
-      "tag": "v1.44.3",
-      "commit": "5397a7fd73000492d77472927fac473153453564"
+      "tag": "v1.44.5",
+      "commit": "2ebe051f90b3a68c2cfebcec68c1039d64557b0c"
     },
     {
       "name": "subtx-generator",
       "repository": "https://github.com/lightwebinc/subtx-generator.git",
-      "tag": "v0.4.6",
-      "commit": "9b075e713495c44cf77c1b0a551ed8f253da1de3"
+      "tag": "v0.4.8",
+      "commit": "d5ca4942381690a4fc6b44b36e976aa87e6eaece"
     }
   ],
   "images": [
