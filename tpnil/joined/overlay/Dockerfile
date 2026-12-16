@@ -1,7 +1,7 @@
 # The overlay host and header anchor of the ITCVE-2 joined configuration,
 # built from this repository's tpnil/cmd sources. Build context: the
 # repository root.
-FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
+FROM ghcr.io/lightwebinc/mirror/golang:1.27-alpine@sha256:cb67d552492e97d53bd3b48dd97f8dcb7c18db39fcc5d946c2e8e6524bc31253 AS builder
 WORKDIR /src
 COPY go.mod go.sum ./
 COPY tpnil/cmd/overlay-host tpnil/cmd/overlay-host
