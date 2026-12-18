@@ -35,9 +35,12 @@ writes anything.
 
 [`multicast-interest-v1.json`](multicast-interest-v1.json) is a conformance
 corpus for the Multicast Topic Interest Protocol, the control protocol a host
-uses to tell the next hop which topics it wants. The text is proposed as
-BRC-223 (BRCs pull request 391, commit `8c1a7f4d`); it is not merged, so the
-corpus names the proposal and not a published standard.
+uses to tell the next hop which topics it wants. The text is
+[BRC-223](https://github.com/bsv-blockchain/BRCs/blob/master/transactions/0223.md),
+merged unchanged from the proposal the corpus names (BRCs pull request 391,
+commit `8c1a7f4d`). The corpus file keeps the proposal's source record,
+because retained evidence refers to the file by its hash; the next version
+of the corpus names the published path.
 
 | Vectors | Clause | Covers |
 | --- | --- | --- |
