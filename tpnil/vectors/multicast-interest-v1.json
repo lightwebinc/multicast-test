@@ -1,15 +1,15 @@
 {
   "id": "transport.multicast-interest-v1",
   "name": "Multicast topic interest: the header, ANNOUNCE, DIGEST, ACK and RESYNC, extensions, the delivered scope and delivery addresses",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "note": "Bytes come from the reference encoders. Every field they encode is recorded, so an implementation of the BRC text can rebuild each datagram. Vectors marked printedInTheText are the BRC's own test vectors, asserted byte for byte.",
-  "reference_impl": "github.com/lightwebinc/shard-common@v0.29.0",
+  "reference_impl": "github.com/lightwebinc/shard-common@v0.31.2",
   "standardSource": {
     "commit": "8c1a7f4d",
     "path": "transactions/0223.md",
     "pullRequest": "391",
     "repository": "https://github.com/bsv-blockchain/BRCs",
-    "status": "proposed as BRC-223; not merged"
+    "status": "merged as BRC-223, wire version 0"
   },
   "license": "Apache-2.0",
   "contributor": "Lightweb Inc.",

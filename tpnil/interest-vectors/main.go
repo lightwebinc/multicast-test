@@ -1,9 +1,12 @@
-// Command interest-vectors writes and checks the BRC-223 conformance corpus
-// (../vectors/multicast-interest-v1.json) with the reference implementation,
-// shard-common's interest package.
+// Command interest-vectors writes and checks the BRC-223 conformance corpora
+// with the reference implementation, shard-common's interest package: wire
+// version 0 in ../vectors/multicast-interest-v1.json, and wire version 1 in
+// ../vectors/multicast-interest-v2.json (see v2.go).
 //
 //	go run . gen ../vectors/multicast-interest-v1.json
 //	go run . check ../vectors/multicast-interest-v1.json
+//	go run . gen2 ../vectors/multicast-interest-v2.json
+//	go run . check2 ../vectors/multicast-interest-v2.json
 //
 // gen builds every datagram with the reference encoders. check decodes every
 // datagram with the reference decoders, compares each field with the corpus,
@@ -280,13 +283,13 @@ func build() corpus {
 			must((&interest.Delivery{Kind: 3, Encoding: interest.EncodeFrames, Addr: netip.MustParseAddr("232.1.1.1"), Port: 9001, Source: netip.MustParseAddr("192.0.2.1")}).AppendValue(nil))},
 	}
 	c := corpus{
-		ID: "transport.multicast-interest-v1", Version: "1.0.0", License: "Apache-2.0", By: "Lightweb Inc.",
+		ID: "transport.multicast-interest-v1", Version: "1.0.1", License: "Apache-2.0", By: "Lightweb Inc.",
 		Name:      "Multicast topic interest: the header, ANNOUNCE, DIGEST, ACK and RESYNC, extensions, the delivered scope and delivery addresses",
 		Note:      "Bytes come from the reference encoders. Every field they encode is recorded, so an implementation of the BRC text can rebuild each datagram. Vectors marked printedInTheText are the BRC's own test vectors, asserted byte for byte.",
-		Reference: "github.com/lightwebinc/shard-common@v0.29.0",
+		Reference: "github.com/lightwebinc/shard-common@" + modVersion("github.com/lightwebinc/shard-common"),
 		Standard: map[string]string{
 			"repository": "https://github.com/bsv-blockchain/BRCs", "pullRequest": "391",
-			"commit": "8c1a7f4d", "path": "transactions/0223.md", "status": "proposed as BRC-223; not merged",
+			"commit": "8c1a7f4d", "path": "transactions/0223.md", "status": "merged as BRC-223, wire version 0",
 		},
 		Invalid: []invalid{},
 		Topics:  map[string]string{},
@@ -390,7 +393,7 @@ func scopeBytes(domain, bits, flags byte, n uint16, rest ...byte) []byte {
 
 func main() {
 	if len(os.Args) != 3 {
-		die("usage: interest-vectors gen|check FILE")
+		die("usage: interest-vectors gen|check|gen2|check2 FILE")
 	}
 	switch os.Args[1] {
 	case "gen":
@@ -434,7 +437,14 @@ func main() {
 			fmt.Printf("reference %s rejected\n", v.ID)
 		}
 		fmt.Printf("reference: %d vectors and %d rejects agree with shard-common\n", len(c.Vectors), len(c.Invalid))
+	case "gen2":
+		out := must(json.MarshalIndent(build2(), "", "  "))
+		if err := os.WriteFile(os.Args[2], append(out, '\n'), 0o644); err != nil {
+			die("%v", err)
+		}
+	case "check2":
+		check2(os.Args[2])
 	default:
-		die("usage: interest-vectors gen|check FILE")
+		die("usage: interest-vectors gen|check|gen2|check2 FILE")
 	}
 }
