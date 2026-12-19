@@ -1,10 +1,13 @@
 package main
 
-// The version 2 corpus (../vectors/multicast-interest-v2.json): BRC-223 wire
-// version 1. Signed mode (the signature extension 0x87, a BRC-77 signature
-// made to anyone), the terms extension 0x06, the proof extension 0x88, the
-// PROOF message 0x54, result 7, statuses 0x07 to 0x09 and note 0x83, and
-// what a version 1 hop and a version 0 peer say to each other.
+// The version 2 corpus (../vectors/multicast-interest-v2.json): wire version
+// 1 of topic interest. The brc223.v1 vectors are signed mode (the signature
+// extension 0x87, a BRC-77 signature made to anyone, and result 7), as the
+// BRC-223 amendment for wire version 1 offers it. The postage vectors are
+// this implementation's admission by proof, which is not part of BRC-223:
+// the terms extension 0x06, the proof extension 0x88, the PROOF message 0x54,
+// statuses 0x07 to 0x09 and note 0x83, and what a version 0 peer is told
+// when it meets them.
 //
 //	go run . gen2 ../vectors/multicast-interest-v2.json
 //	go run . check2 ../vectors/multicast-interest-v2.json
@@ -329,8 +332,9 @@ func describe2(kind string, b []byte) (map[string]any, []byte, error) {
 	return f, again, err
 }
 
-// printed are the vectors the BRC-223 text prints (Test Vectors 3 and 4).
-var printed = map[string]bool{"brc223.v1.digest.signed-probe-asking-terms": true, "brc223.v1.ack.terms": true}
+// printed are the vectors the BRC-223 wire version 1 text prints (Test
+// Vector 3).
+var printed = map[string]bool{"brc223.v1.digest.signed-probe": true}
 
 func build2() corpus2 {
 	obj := readObjects()
@@ -367,49 +371,53 @@ func build2() corpus2 {
 		held             []string
 	}
 	items := []item{
-		{"brc223.v1.digest.signed-probe-asking-terms", "DIGEST; Header flags; Signed Mode; Terms", "digest",
+		{"brc223.v1.digest.signed-probe", "DIGEST; Header flags; Signed Mode", "digest",
+			signed(enc(&interest.Digest{Header: hdr(1, interest.FlagProbe|interest.FlagScopeWanted, 0x2000)}), "signed probe"), []string{}},
+		{"brc223.v1.ack.probe", "ACK; Versions", "ack", ack(1, 0x2000, 0, none, nil, nil), []string{}},
+		{"postage.v1.digest.signed-probe-asking-terms", "implementation, not BRC-223: DIGEST; Header flags; Signed Mode; Terms", "digest",
 			signed(enc(&interest.Digest{Header: hdr(1, interest.FlagProbe|interest.FlagScopeWanted|interest.FlagTermsWanted, 0x2001)}), "probe"), []string{}},
-		{"brc223.v1.ack.terms", "ACK; Terms", "ack", ack(1, 0x2001, 0, none, nil, interest.AppendTLV(nil, interest.ExtTerms, terms)), []string{}},
+		{"postage.v1.ack.terms", "implementation, not BRC-223: ACK; Terms", "ack", ack(1, 0x2001, 0, none, nil, interest.AppendTLV(nil, interest.ExtTerms, terms)), []string{}},
 		{"brc223.v1.announce.signed", "ANNOUNCE; Signed Mode", "announce",
 			signed(enc(&interest.Announce{Header: hdr(1, 0, 0x2002), Records: []interest.Record{{Topic: example, Lifetime: 300}}}), "announce"), nil},
-		{"brc223.v1.ack.proof-required", "ACK; Statuses", "ack", ack(1, 0x2002, 0, none, status(interest.StatusProofRequired), nil), []string{}},
-		{"brc223.v1.proof.sheet-first-piece", "PROOF; Signed Mode", "proof", signed(enc(piece(1, 0x2003, 0, cut)), "first piece"), nil},
-		{"brc223.v1.ack.piece-taken", "PROOF; ACK", "ack", ack(1, 0x2003, 0, none, nil, nil), []string{}},
-		{"brc223.v1.proof.sheet-finishing-piece", "PROOF; Signed Mode", "proof", signed(enc(piece(1, 0x2004, cut, len(sheet))), "finishing piece"), nil},
-		{"brc223.v1.ack.object-kept", "PROOF; ACK; Statuses", "ack", ack(1, 0x2004, 0, none, status(interest.StatusOK), nil), []string{}},
-		{"brc223.v1.announce.signed-with-carrier", "ANNOUNCE; Proof; Signed Mode", "announce",
+		{"postage.v1.ack.proof-required", "implementation, not BRC-223: ACK; Statuses", "ack", ack(1, 0x2002, 0, none, status(interest.StatusProofRequired), nil), []string{}},
+		{"postage.v1.proof.sheet-first-piece", "implementation, not BRC-223: PROOF; Signed Mode", "proof", signed(enc(piece(1, 0x2003, 0, cut)), "first piece"), nil},
+		{"postage.v1.ack.piece-taken", "implementation, not BRC-223: PROOF; ACK", "ack", ack(1, 0x2003, 0, none, nil, nil), []string{}},
+		{"postage.v1.proof.sheet-finishing-piece", "implementation, not BRC-223: PROOF; Signed Mode", "proof", signed(enc(piece(1, 0x2004, cut, len(sheet))), "finishing piece"), nil},
+		{"postage.v1.ack.object-kept", "implementation, not BRC-223: PROOF; ACK; Statuses", "ack", ack(1, 0x2004, 0, none, status(interest.StatusOK), nil), []string{}},
+		{"postage.v1.announce.signed-with-carrier", "implementation, not BRC-223: ANNOUNCE; Proof; Signed Mode", "announce",
 			signed(enc(&interest.Announce{Header: hdr(1, 0, 0x2005), Records: []interest.Record{{Topic: vt, Lifetime: 300, Ext: recordProof}}}), "carrier"), nil},
-		{"brc223.v1.ack.served", "ACK", "ack", ack(1, 0x2005, 1, oneVT, nil, nil), []string{"vector topic"}},
-		{"brc223.v1.ack.proof-ending", "ACK; Statuses", "ack", ack(1, 0x2006, 1, oneVT, status(interest.StatusProofEnding), nil), []string{"vector topic"}},
+		{"postage.v1.ack.served", "implementation, not BRC-223: ACK", "ack", ack(1, 0x2005, 1, oneVT, nil, nil), []string{"vector topic"}},
+		{"postage.v1.ack.proof-ending", "implementation, not BRC-223: ACK; Statuses", "ack", ack(1, 0x2006, 1, oneVT, status(interest.StatusProofEnding), nil), []string{"vector topic"}},
 		{"brc223.v1.digest.signed-refresh", "DIGEST; Signed Mode", "digest",
 			signed(enc(&interest.Digest{Header: hdr(1, 0, 0x2007), SetCount: 1, SetDigest: oneVT}), "refresh"), []string{"vector topic"}},
 		{"brc223.v1.ack.digest-matches", "DIGEST; ACK", "ack", ack(1, 0x2007, 1, oneVT, nil, nil), []string{"vector topic"}},
-		{"brc223.v1.ack.proof-unknown", "PROOF; ACK; Statuses", "ack", ack(1, 0x2008, 0, none, status(interest.StatusProofUnknown), nil), []string{}},
-		{"brc223.v1.ack.proof-refused", "ACK; Statuses", "ack", ack(1, 0x2009, 0, none, status(interest.StatusProofRefused), nil), []string{}},
+		{"postage.v1.ack.proof-unknown", "implementation, not BRC-223: PROOF; ACK; Statuses", "ack", ack(1, 0x2008, 0, none, status(interest.StatusProofUnknown), nil), []string{}},
+		{"postage.v1.ack.proof-refused", "implementation, not BRC-223: ACK; Statuses", "ack", ack(1, 0x2009, 0, none, status(interest.StatusProofRefused), nil), []string{}},
 		{"brc223.v1.ack.signature", "ACK; Signed Mode", "ack",
 			enc(&interest.Ack{Header: interest.Header{Version: 1, Result: interest.ResultSignature, SenderID: sender, Token: token, Seq: 0x2002},
 				LifetimeMin: 30, LifetimeDefault: 300, LifetimeMax: 3600}), nil},
-		{"brc223.v1.ack.unsupported-object", "PROOF; ACK; Statuses", "ack", ack(1, 0x2004, 0, none, status(interest.StatusUnsupported), nil), []string{}},
-		{"brc223.v0.announce.proof-extension", "Versions; Extensions, the critical bit", "announce",
+		{"postage.v1.ack.unsupported-object", "implementation, not BRC-223: PROOF; ACK; Statuses", "ack", ack(1, 0x2004, 0, none, status(interest.StatusUnsupported), nil), []string{}},
+		{"postage.v0.announce.proof-extension", "implementation, not BRC-223: Versions; Extensions, the critical bit", "announce",
 			enc(&interest.Announce{Header: hdr(0, 0, 0x200C), Records: []interest.Record{{Topic: example, Lifetime: 300, Ext: recordProof}}}), nil},
-		{"brc223.v0.ack.proof-extension-unsupported", "Versions; Statuses", "ack", ack(0, 0x200C, 0, none, status(interest.StatusUnsupported), nil), []string{}},
-		{"brc223.v0.proof.whole-object", "Versions; PROOF", "proof", enc(piece(0, 0x200D, 0, len(sheet))), nil},
-		{"brc223.v1.ack.version-to-a-version-0-proof", "Versions; ACK", "ack",
+		{"postage.v0.ack.proof-extension-unsupported", "implementation, not BRC-223: Versions; Statuses", "ack", ack(0, 0x200C, 0, none, status(interest.StatusUnsupported), nil), []string{}},
+		{"postage.v0.proof.whole-object", "implementation, not BRC-223: Versions; PROOF", "proof", enc(piece(0, 0x200D, 0, len(sheet))), nil},
+		{"postage.v1.ack.version-to-a-version-0-proof", "implementation, not BRC-223: Versions; ACK", "ack",
 			enc(&interest.Ack{Header: interest.Header{Version: 1, Result: interest.ResultVersion, SenderID: sender, Seq: 0x200D}}), nil},
-		{"brc223.v1.terms", "Terms", "terms", terms, nil},
+		{"postage.v1.terms", "implementation, not BRC-223: Terms", "terms", terms, nil},
 	}
 	c := corpus2{
-		ID: "transport.multicast-interest-v2", Version: "2.0.0", WireVersion: 1, License: "Apache-2.0", By: "Lightweb Inc.",
-		Name: "Multicast topic interest, wire version 1: signed mode, terms, proof extension, PROOF, and version 0 interop",
+		ID: "transport.multicast-interest-v2", Version: "3.0.0", WireVersion: 1, License: "Apache-2.0", By: "Lightweb Inc.",
+		Name: "Multicast topic interest, wire version 1: signed mode (brc223.v1), and this implementation's admission by proof (postage)",
 		Note: "Bytes come from the reference encoders. Signatures are BRC-77 signatures made to anyone by the minter key of " +
 			"the postage vectors, with a key id fixed per vector so the corpus is reproducible; a sender's key id is random. " +
 			"The carrier and the sheet are bcommon's topic interest postage vectors, copied byte for byte. " +
-			"Vectors marked printedInTheText are the BRC's own test vectors 3 and 4, asserted byte for byte. " +
+			"The postage vectors are this implementation's admission by proof, not part of BRC-223. " +
+			"The vector marked printedInTheText is the amendment's own test vector 3, asserted byte for byte. " +
 			"Wire version 1 changes nothing in version 0 messages: an implementation passes both this corpus and multicast-interest-v1.json.",
 		Reference: map[string]string{"wire": "github.com/lightwebinc/shard-common@" + modVersion("github.com/lightwebinc/shard-common"),
 			"signatureTermsPostage": strings.Split(obj.Source, " ")[0]},
 		Standard: map[string]string{"repository": "https://github.com/bsv-blockchain/BRCs", "path": "transactions/0223.md",
-			"status": "BRC-223 is merged at wire version 0; this corpus follows the wire version 1 amendment"},
+			"status": "BRC-223 is merged at wire version 0; the brc223.v1 vectors follow the wire version 1 amendment (signed mode), offered in pull request 405; the postage vectors are not part of BRC-223"},
 		Companion: "multicast-interest-v1.json",
 		Topics:    map[string]string{},
 		Objects:   obj,
@@ -432,7 +440,7 @@ func build2() corpus2 {
 	}
 
 	unsignedFinish := enc(piece(1, 0x2004, cut, len(sheet)))
-	announceSigned := items[2].bytes
+	announceSigned := items[4].bytes
 	mutate := func(b []byte, at int, v byte) []byte { c := bytes.Clone(b); c[at] = v; return c }
 	setTotal := func(b []byte, total uint32) []byte {
 		c := bytes.Clone(b)
@@ -459,17 +467,17 @@ func build2() corpus2 {
 		id, clause, kind, why string
 		bytes                 []byte
 	}{
-		{"brc223.v1.reject.message-type", "Header", "proof", "MsgType 0x55 is not an interest message", mutate(unsignedFinish, 6, 0x55)},
-		{"brc223.v1.reject.proof-short", "PROOF", "proof", "85 bytes: a PROOF shorter than 86 bytes", unsignedFinish[:85]},
-		{"brc223.v1.reject.proof-piece-past-datagram", "PROOF", "proof", "PieceLen runs one byte past the end of the datagram", unsignedFinish[:len(unsignedFinish)-1]},
-		{"brc223.v1.reject.proof-piece-past-object", "PROOF", "proof", "Offset plus PieceLen is one more than Total", setTotal(unsignedFinish, uint32(len(sheet)-1))},
+		{"brc223.v1.reject.message-type", "Header", "announce", "MsgType 0x55 is not an interest message", mutate(announceSigned, 6, 0x55)},
+		{"postage.v1.reject.proof-short", "implementation, not BRC-223: PROOF", "proof", "85 bytes: a PROOF shorter than 86 bytes", unsignedFinish[:85]},
+		{"postage.v1.reject.proof-piece-past-datagram", "implementation, not BRC-223: PROOF", "proof", "PieceLen runs one byte past the end of the datagram", unsignedFinish[:len(unsignedFinish)-1]},
+		{"postage.v1.reject.proof-piece-past-object", "implementation, not BRC-223: PROOF", "proof", "Offset plus PieceLen is one more than Total", setTotal(unsignedFinish, uint32(len(sheet)-1))},
 		{"brc223.v1.reject.signature-not-last", "Signed Mode", "signature", "an extension follows the signature", sigNotLast},
 		{"brc223.v1.reject.signature-empty", "Signed Mode", "signature", "the signature extension has length 0", sigEmpty},
 		{"brc223.v1.reject.signature-der-trailing", "Signed Mode", "signature", "a byte follows the DER signature", derLong},
 		{"brc223.v1.reject.signature-not-to-anyone", "Signed Mode", "signature", "byte 37 is not 0: made to a recipient, not to anyone", notAnyone},
 		{"brc223.v1.reject.signature-over-other-bytes", "Signed Mode", "signature", "Seq changed after signing", otherBytes},
-		{"brc223.v1.reject.terms-short", "Terms", "terms", "58 bytes: shorter than a version 1 terms value", terms58},
-		{"brc223.v1.reject.terms-version-0", "Terms", "terms", "terms version 0", terms0},
+		{"postage.v1.reject.terms-short", "implementation, not BRC-223: Terms", "terms", "58 bytes: shorter than a version 1 terms value", terms58},
+		{"postage.v1.reject.terms-version-0", "implementation, not BRC-223: Terms", "terms", "terms version 0", terms0},
 	} {
 		if err := reject2(bad.kind, bad.bytes); err == nil {
 			die("%s: the reference accepts it", bad.id)
