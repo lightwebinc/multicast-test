@@ -1,9 +1,9 @@
 {
   "id": "transport.multicast-interest-v2",
-  "name": "Multicast topic interest, wire version 1: signed mode, terms, proof extension, PROOF, and version 0 interop",
-  "version": "2.0.0",
+  "name": "Multicast topic interest, wire version 1: signed mode (brc223.v1), and this implementation's admission by proof (postage)",
+  "version": "3.0.0",
   "wireVersion": 1,
-  "note": "Bytes come from the reference encoders. Signatures are BRC-77 signatures made to anyone by the minter key of the postage vectors, with a key id fixed per vector so the corpus is reproducible; a sender's key id is random. The carrier and the sheet are bcommon's topic interest postage vectors, copied byte for byte. Vectors marked printedInTheText are the BRC's own test vectors 3 and 4, asserted byte for byte. Wire version 1 changes nothing in version 0 messages: an implementation passes both this corpus and multicast-interest-v1.json.",
+  "note": "Bytes come from the reference encoders. Signatures are BRC-77 signatures made to anyone by the minter key of the postage vectors, with a key id fixed per vector so the corpus is reproducible; a sender's key id is random. The carrier and the sheet are bcommon's topic interest postage vectors, copied byte for byte. The postage vectors are this implementation's admission by proof, not part of BRC-223. The vector marked printedInTheText is the amendment's own test vector 3, asserted byte for byte. Wire version 1 changes nothing in version 0 messages: an implementation passes both this corpus and multicast-interest-v1.json.",
   "reference_impl": {
     "signatureTermsPostage": "github.com/lightwebinc/bcommon@v0.58.1",
     "wire": "github.com/lightwebinc/shard-common@v0.31.2"
@@ -11,7 +11,7 @@
   "standardSource": {
     "path": "transactions/0223.md",
     "repository": "https://github.com/bsv-blockchain/BRCs",
-    "status": "BRC-223 is merged at wire version 0; this corpus follows the wire version 1 amendment"
+    "status": "BRC-223 is merged at wire version 0; the brc223.v1 vectors follow the wire version 1 amendment (signed mode), offered in pull request 405; the postage vectors are not part of BRC-223"
   },
   "companion": "multicast-interest-v1.json",
   "license": "Apache-2.0",
@@ -45,8 +45,68 @@
   },
   "vectors": [
     {
-      "id": "brc223.v1.digest.signed-probe-asking-terms",
-      "clause": "DIGEST; Header flags; Signed Mode; Terms",
+      "id": "brc223.v1.digest.signed-probe",
+      "clause": "DIGEST; Header flags; Signed Mode",
+      "kind": "digest",
+      "fields": {
+        "count": 0,
+        "extensions": [
+          {
+            "type": 135,
+            "valueHex": "424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c5737ce8d7575a0373201b6748d18746ef5d9aa9e869908958f32a9e662123653045022100963039c4da78bfa91e2d033ef779dcf2d0a9d37b9de3e4e06ff7c193f17327280220248807fdef48b46d719a371975db44214f0019f3428a0f68a778c539efec1ff4"
+          }
+        ],
+        "flags": 3,
+        "hops": 0,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002000",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "signature": {
+          "derHex": "3045022100963039c4da78bfa91e2d033ef779dcf2d0a9d37b9de3e4e06ff7c193f17327280220248807fdef48b46d719a371975db44214f0019f3428a0f68a778c539efec1ff4",
+          "keyId": "c5737ce8d7575a0373201b6748d18746ef5d9aa9e869908958f32a9e66212365",
+          "signedLength": 88,
+          "signerKey": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c"
+        },
+        "since": "0000000000000000",
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf510301000000000000000123456789abcdefffc6762020336b01000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c5737ce8d7575a0373201b6748d18746ef5d9aa9e869908958f32a9e662123653045022100963039c4da78bfa91e2d033ef779dcf2d0a9d37b9de3e4e06ff7c193f17327280220248807fdef48b46d719a371975db44214f0019f3428a0f68a778c539efec1ff4",
+      "printedInTheText": true,
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v1.ack.probe",
+      "clause": "ACK; Versions",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 0,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002000",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002000",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000000000123456789abcdefffc6762020336b0100000000000020000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e10",
+      "heldTopics": []
+    },
+    {
+      "id": "postage.v1.digest.signed-probe-asking-terms",
+      "clause": "implementation, not BRC-223: DIGEST; Header flags; Signed Mode; Terms",
       "kind": "digest",
       "fields": {
         "count": 0,
@@ -74,12 +134,11 @@
         "version": 1
       },
       "hex": "e3e1f3e802bf510701000000000000000123456789abcdefffc6762020336b01000000000000200100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087008c424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c006412215726245c2f82b2d2465e102445e3ea7d7c0d47dab01f1b3f11c70278bf304402202877f7fbd4db572ffa0af772a1b45886e01591b7240986e980d72b9f2bb5cfe002205437918410c97c1cf26f5383ee320596d0da64beb5d31a0621b242ba26f90605",
-      "printedInTheText": true,
       "heldTopics": []
     },
     {
-      "id": "brc223.v1.ack.terms",
-      "clause": "ACK; Terms",
+      "id": "postage.v1.ack.terms",
+      "clause": "implementation, not BRC-223: ACK; Terms",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -119,7 +178,6 @@
         "version": 1
       },
       "hex": "e3e1f3e802bf520001000000000000000123456789abcdefffc6762020336b0100000000000020010000000000002001000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1006003b01027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f0000100000000",
-      "printedInTheText": true,
       "heldTopics": []
     },
     {
@@ -158,8 +216,8 @@
       "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002002a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd433045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a1"
     },
     {
-      "id": "brc223.v1.ack.proof-required",
-      "clause": "ACK; Statuses",
+      "id": "postage.v1.ack.proof-required",
+      "clause": "implementation, not BRC-223: ACK; Statuses",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -190,8 +248,8 @@
       "heldTopics": []
     },
     {
-      "id": "brc223.v1.proof.sheet-first-piece",
-      "clause": "PROOF; Signed Mode",
+      "id": "postage.v1.proof.sheet-first-piece",
+      "clause": "implementation, not BRC-223: PROOF; Signed Mode",
       "kind": "proof",
       "fields": {
         "count": 0,
@@ -223,8 +281,8 @@
       "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200301000000000001c600000000b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc010001010101ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0200beef016601020002ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0100373737373737373737373737373737373737373737373737373737373737373701010001000000016f61c04edcee58ba6ae30b4086c4b4c2f96ae4beed78db4da9deb2fc56f64081060000006b483045022100bfc11dbf1dbddffcbc0e4baaa0a618e6f0e7dbec6b9e2f8a77f30259489da2520220013b222dac7513fb31167478f23ae377095b800896f70aaa91ee69ce64bb64e841210324653eac434488002cc06bbfb7f10fe18991e35f9fe4302d87008c424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c0053bedefdf1b372c3c0fa7de8b938adaf27a02f032fd92bdd6fd6a001b080a40a304402203f0447877ef87f00f89c26cc35d2ea2b2b2cb543c5e356e8e6b767558d1c8a6f022008bd1123edbe4f4047ec0fc0f5d6a0a1bcd95fa15db6852e73dc2f3285becb32"
     },
     {
-      "id": "brc223.v1.ack.piece-taken",
-      "clause": "PROOF; ACK",
+      "id": "postage.v1.ack.piece-taken",
+      "clause": "implementation, not BRC-223: PROOF; ACK",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -250,8 +308,8 @@
       "heldTopics": []
     },
     {
-      "id": "brc223.v1.proof.sheet-finishing-piece",
-      "clause": "PROOF; Signed Mode",
+      "id": "postage.v1.proof.sheet-finishing-piece",
+      "clause": "implementation, not BRC-223: PROOF; Signed Mode",
       "kind": "proof",
       "fields": {
         "count": 0,
@@ -283,8 +341,8 @@
       "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c600000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00c6bea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac0000000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c0069b1ac27662b4baa7de1dfcb05c8679dee3c1b73744d62f7874ea5fca3c1b37930450221008531cfe83729f24e619d37dd71304c43fdb93a09b743f4601351d28ce6e57ac502207bc03ec37e6b66d27e67c7854bbc5abf40c732c7e0b8ca4746ca1699b6c5ee10"
     },
     {
-      "id": "brc223.v1.ack.object-kept",
-      "clause": "PROOF; ACK; Statuses",
+      "id": "postage.v1.ack.object-kept",
+      "clause": "implementation, not BRC-223: PROOF; ACK; Statuses",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -315,8 +373,8 @@
       "heldTopics": []
     },
     {
-      "id": "brc223.v1.announce.signed-with-carrier",
-      "clause": "ANNOUNCE; Proof; Signed Mode",
+      "id": "postage.v1.announce.signed-with-carrier",
+      "clause": "implementation, not BRC-223: ANNOUNCE; Proof; Signed Mode",
       "kind": "announce",
       "fields": {
         "count": 1,
@@ -359,8 +417,8 @@
       "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002005fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20000012c017088016d010100000001ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0000000049483045022100ec60a0e029d43e42fea9803325a7cf292f21528aae6a203f8f3ea1449a8102c802200a8f09bde20a87388777ec9958bdf270c72c17078cdbae3d31fcb7e7b55410f7410000000001e803000000000000e72102039b458fcdd3b9b07ac0aaa2172e6b343034673391bd3479ac72149d02815529ac4c7a74697201fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000463044022044f480d4d35f1e5f443ae447336410905a6932ba45b657437296575766d143d4022007b1e2fffddbcd8931b0cbc9293f997d1251acad15fd91ab7fd1446f61fe6e406d005786f487008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00eef620133eb564b1ac94812616546a9bcf7ca28b8b6b502d2b28ccb2c15fb3883045022100c2dfe06e5e59e34cef3727600ba636eed5134379d2044bd2c6ca203e6666bdfd022077a10383e5d6f6500dc229cc6bf3e8777a69335d6c0c7a9ff02b09af3b728c40"
     },
     {
-      "id": "brc223.v1.ack.served",
-      "clause": "ACK",
+      "id": "postage.v1.ack.served",
+      "clause": "implementation, not BRC-223: ACK",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -388,8 +446,8 @@
       ]
     },
     {
-      "id": "brc223.v1.ack.proof-ending",
-      "clause": "ACK; Statuses",
+      "id": "postage.v1.ack.proof-ending",
+      "clause": "implementation, not BRC-223: ACK; Statuses",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -485,8 +543,8 @@
       ]
     },
     {
-      "id": "brc223.v1.ack.proof-unknown",
-      "clause": "PROOF; ACK; Statuses",
+      "id": "postage.v1.ack.proof-unknown",
+      "clause": "implementation, not BRC-223: PROOF; ACK; Statuses",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -517,8 +575,8 @@
       "heldTopics": []
     },
     {
-      "id": "brc223.v1.ack.proof-refused",
-      "clause": "ACK; Statuses",
+      "id": "postage.v1.ack.proof-refused",
+      "clause": "implementation, not BRC-223: ACK; Statuses",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -575,8 +633,8 @@
       "hex": "e3e1f3e802bf520001000700000000000123456789abcdefffc6762020336b0100000000000020020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e10"
     },
     {
-      "id": "brc223.v1.ack.unsupported-object",
-      "clause": "PROOF; ACK; Statuses",
+      "id": "postage.v1.ack.unsupported-object",
+      "clause": "implementation, not BRC-223: PROOF; ACK; Statuses",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -607,8 +665,8 @@
       "heldTopics": []
     },
     {
-      "id": "brc223.v0.announce.proof-extension",
-      "clause": "Versions; Extensions, the critical bit",
+      "id": "postage.v0.announce.proof-extension",
+      "clause": "implementation, not BRC-223: Versions; Extensions, the critical bit",
       "kind": "announce",
       "fields": {
         "count": 1,
@@ -640,8 +698,8 @@
       "hex": "e3e1f3e802bf500000000000000100000123456789abcdefffc6762020336b01000000000000200ca34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c017088016d010100000001ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0000000049483045022100ec60a0e029d43e42fea9803325a7cf292f21528aae6a203f8f3ea1449a8102c802200a8f09bde20a87388777ec9958bdf270c72c17078cdbae3d31fcb7e7b55410f7410000000001e803000000000000e72102039b458fcdd3b9b07ac0aaa2172e6b343034673391bd3479ac72149d02815529ac4c7a74697201fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000463044022044f480d4d35f1e5f443ae447336410905a6932ba45b657437296575766d143d4022007b1e2fffddbcd8931b0cbc9293f997d1251acad15fd91ab7fd1446f61fe6e406d005786f4"
     },
     {
-      "id": "brc223.v0.ack.proof-extension-unsupported",
-      "clause": "Versions; Statuses",
+      "id": "postage.v0.ack.proof-extension-unsupported",
+      "clause": "implementation, not BRC-223: Versions; Statuses",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -672,8 +730,8 @@
       "heldTopics": []
     },
     {
-      "id": "brc223.v0.proof.whole-object",
-      "clause": "Versions; PROOF",
+      "id": "postage.v0.proof.whole-object",
+      "clause": "implementation, not BRC-223: Versions; PROOF",
       "kind": "proof",
       "fields": {
         "count": 0,
@@ -694,8 +752,8 @@
       "hex": "e3e1f3e802bf540000000000000000000123456789abcdefffc6762020336b01000000000000200d01000000000001c600000000b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc01c601010101ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0200beef016601020002ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0100373737373737373737373737373737373737373737373737373737373737373701010001000000016f61c04edcee58ba6ae30b4086c4b4c2f96ae4beed78db4da9deb2fc56f64081060000006b483045022100bfc11dbf1dbddffcbc0e4baaa0a618e6f0e7dbec6b9e2f8a77f30259489da2520220013b222dac7513fb31167478f23ae377095b800896f70aaa91ee69ce64bb64e841210324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac00000000"
     },
     {
-      "id": "brc223.v1.ack.version-to-a-version-0-proof",
-      "clause": "Versions; ACK",
+      "id": "postage.v1.ack.version-to-a-version-0-proof",
+      "clause": "implementation, not BRC-223: Versions; ACK",
       "kind": "ack",
       "fields": {
         "body": false,
@@ -711,8 +769,8 @@
       "hex": "e3e1f3e802bf520001000500000000000123456789abcdef0000000000000000000000000000200d"
     },
     {
-      "id": "brc223.v1.terms",
-      "clause": "Terms",
+      "id": "postage.v1.terms",
+      "clause": "implementation, not BRC-223: Terms",
       "kind": "terms",
       "fields": {
         "accepts": 7,
@@ -733,27 +791,27 @@
     {
       "id": "brc223.v1.reject.message-type",
       "clause": "Header",
-      "kind": "proof",
-      "hex": "e3e1f3e802bf550001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c600000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00c6bea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac00000000",
+      "kind": "announce",
+      "hex": "e3e1f3e802bf550001000000000100000123456789abcdefffc6762020336b010000000000002002a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd433045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a1",
       "why": "MsgType 0x55 is not an interest message"
     },
     {
-      "id": "brc223.v1.reject.proof-short",
-      "clause": "PROOF",
+      "id": "postage.v1.reject.proof-short",
+      "clause": "implementation, not BRC-223: PROOF",
       "kind": "proof",
       "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c600000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00",
       "why": "85 bytes: a PROOF shorter than 86 bytes"
     },
     {
-      "id": "brc223.v1.reject.proof-piece-past-datagram",
-      "clause": "PROOF",
+      "id": "postage.v1.reject.proof-piece-past-datagram",
+      "clause": "implementation, not BRC-223: PROOF",
       "kind": "proof",
       "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c600000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00c6bea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac000000",
       "why": "PieceLen runs one byte past the end of the datagram"
     },
     {
-      "id": "brc223.v1.reject.proof-piece-past-object",
-      "clause": "PROOF",
+      "id": "postage.v1.reject.proof-piece-past-object",
+      "clause": "implementation, not BRC-223: PROOF",
       "kind": "proof",
       "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c500000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00c6bea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac00000000",
       "why": "Offset plus PieceLen is one more than Total"
@@ -794,15 +852,15 @@
       "why": "Seq changed after signing"
     },
     {
-      "id": "brc223.v1.reject.terms-short",
-      "clause": "Terms",
+      "id": "postage.v1.reject.terms-short",
+      "clause": "implementation, not BRC-223: Terms",
       "kind": "terms",
       "hex": "01027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f00001000000",
       "why": "58 bytes: shorter than a version 1 terms value"
     },
     {
-      "id": "brc223.v1.reject.terms-version-0",
-      "clause": "Terms",
+      "id": "postage.v1.reject.terms-version-0",
+      "clause": "implementation, not BRC-223: Terms",
       "kind": "terms",
       "hex": "00027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f0000100000000",
       "why": "terms version 0"

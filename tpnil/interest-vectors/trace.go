@@ -6,7 +6,8 @@ package main
 // The authorizer here is the smallest one the scenario needs: it checks
 // signatures with bcommon's interestsig, asks for a proof for every topic past
 // the quota (0), takes any proof and any object, and offers the corpus terms.
-// The postage check itself is bcommon's, traced by its own vectors.
+// The postage check itself is bcommon's, traced by its own vectors. The
+// postage vectors are this implementation's, not part of BRC-223.
 
 import (
 	"bytes"
@@ -107,23 +108,24 @@ func trace(c corpus2) int {
 		}
 		steps++
 	}
-	terms := must(hex.DecodeString(c.vector("brc223.v1.terms").Hex))
+	terms := must(hex.DecodeString(c.vector("postage.v1.terms").Hex))
 	signedHop := interest.NewReceiver(interest.ReceiverConfig{Policy: tracePolicy{}, Authorizer: traceAuth{terms: terms}})
 	for _, s := range [][3]string{
-		{"brc223.v1.digest.signed-probe-asking-terms", "probe", "brc223.v1.ack.terms"},
-		{"brc223.v1.announce.signed", "announce", "brc223.v1.ack.proof-required"},
-		{"brc223.v1.proof.sheet-first-piece", "first piece", "brc223.v1.ack.piece-taken"},
-		{"brc223.v1.proof.sheet-finishing-piece", "finishing piece", "brc223.v1.ack.object-kept"},
-		{"brc223.v1.announce.signed-with-carrier", "carrier", "brc223.v1.ack.served"},
+		{"brc223.v1.digest.signed-probe", "signed probe", "brc223.v1.ack.probe"},
+		{"postage.v1.digest.signed-probe-asking-terms", "probe", "postage.v1.ack.terms"},
+		{"brc223.v1.announce.signed", "announce", "postage.v1.ack.proof-required"},
+		{"postage.v1.proof.sheet-first-piece", "first piece", "postage.v1.ack.piece-taken"},
+		{"postage.v1.proof.sheet-finishing-piece", "finishing piece", "postage.v1.ack.object-kept"},
+		{"postage.v1.announce.signed-with-carrier", "carrier", "postage.v1.ack.served"},
 	} {
 		run(signedHop, s[0], s[1], s[2], false)
 	}
 	run(signedHop, "brc223.v1.digest.signed-refresh", "refresh", "brc223.v1.ack.digest-matches", false)
 	openHop := interest.NewReceiver(interest.ReceiverConfig{Policy: tracePolicy{}})
-	run(openHop, "brc223.v0.announce.proof-extension", "", "brc223.v0.ack.proof-extension-unsupported", false)
-	run(openHop, "brc223.v0.proof.whole-object", "", "brc223.v1.ack.version-to-a-version-0-proof", true)
+	run(openHop, "postage.v0.announce.proof-extension", "", "postage.v0.ack.proof-extension-unsupported", false)
+	run(openHop, "postage.v0.proof.whole-object", "", "postage.v1.ack.version-to-a-version-0-proof", true)
 	noObjects := interest.NewReceiver(interest.ReceiverConfig{Policy: tracePolicy{}})
-	run(noObjects, "brc223.v1.proof.sheet-finishing-piece", "finishing piece", "brc223.v1.ack.unsupported-object", false)
+	run(noObjects, "postage.v1.proof.sheet-finishing-piece", "finishing piece", "postage.v1.ack.unsupported-object", false)
 	badSig := interest.NewReceiver(interest.ReceiverConfig{Policy: tracePolicy{}, Authorizer: traceAuth{}})
 	run(badSig, "brc223.v1.announce.signed", "tampered", "brc223.v1.ack.signature", false)
 	return steps

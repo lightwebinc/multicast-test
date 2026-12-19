@@ -85,20 +85,21 @@ Limits, stated so the corpus is not read for more than it shows:
 
 ### Wire version 1
 
-[`multicast-interest-v2.json`](multicast-interest-v2.json) covers what wire
-version 1 adds to BRC-223: signed mode, the terms a hop offers, proofs, and
-what a version 1 hop and a version 0 peer say to each other. Version 1 changes
-no version 0 message, so an implementation passes both corpora.
+[`multicast-interest-v2.json`](multicast-interest-v2.json) covers wire version
+1 in two parts. The `brc223.v1` vectors are signed mode, as the BRC-223
+amendment for wire version 1 offers it (not yet merged). The `postage` vectors
+are this implementation's admission by proof: the terms a hop offers, the
+proof extension, the PROOF message and their statuses. They are not part of
+BRC-223, which only reserves their code points. Version 1 changes no version 0
+message, so an implementation passes both corpora.
 
 | Vectors | Clause | Covers |
 | --- | --- | --- |
-| `brc223.v1.digest.*` | DIGEST, Signed Mode | A signed probe asking for terms (flag 0x04): the text's test vector 3. A signed refresh |
-| `brc223.v1.announce.*` | ANNOUNCE, Signed Mode, Proof | A signed ANNOUNCE, and one whose record carries a proof extension (0x88, kind 1: a postage carrier) |
-| `brc223.v1.proof.*` | PROOF | A sheet of stamps (object kind 1) in two signed pieces |
-| `brc223.v1.ack.*` | ACK, Statuses, Terms | Terms (0x06, the text's test vector 4), proof required (0x07), a piece taken, the finishing piece answered OK, served, a matching digest, proof ending (0x83), proof unknown (0x08), proof refused (0x09), result 7, unsupported (0x05) at a hop that takes no proof objects |
-| `brc223.v1.terms` | Terms | The terms value alone, 59 bytes |
-| `brc223.v0.*`, `brc223.v1.ack.version-*` | Versions | A version 0 ANNOUNCE with a proof extension, refused unsupported; a version 0 PROOF, answered with result 5 |
-| `invalid` | Header, PROOF, Signed Mode, Terms | 11 inputs: 4 datagrams a decoder rejects, 5 signatures a hop does not take (not last, empty, trailing bytes after the DER, made to a recipient, over other bytes), 2 terms values |
+| `brc223.v1.digest.*` | DIGEST, Signed Mode | A signed probe: the amendment's test vector 3. A signed refresh |
+| `brc223.v1.announce.signed` | ANNOUNCE, Signed Mode | A signed ANNOUNCE |
+| `brc223.v1.ack.*` | ACK, Signed Mode | The answer to the probe, a matching digest, result 7 |
+| `postage.v1.*`, `postage.v0.*` | this implementation, not BRC-223 | A probe asking for terms (flag 0x04), the terms (0x06), a record with a proof (0x88, kind 1: a postage carrier), a sheet of stamps in two signed PROOF pieces, statuses 0x07 to 0x09 and note 0x83, unsupported (0x05) at a hop that takes no proof objects, and what a version 0 peer is told when it meets them |
+| `invalid` | Header, Signed Mode; postage | 11 inputs: a message type, 5 signatures a hop does not take (not last, empty, trailing bytes after the DER, made to a recipient, over other bytes); postage: 3 PROOF datagrams and 2 terms values |
 
 `objects` holds the proof objects: the sheet and the carrier of the topic
 interest case of bcommon's Internet Postage vectors
@@ -115,9 +116,10 @@ the wire carries it.
   `interest.Receiver` and requires its answers to be the corpus ACKs, token
   aside. `go run . gen2` regenerates the corpus, with the same bytes each time.
 - **Independent**: the same `verify-interest.mjs`, given this file, holds the
-  bytes of the text's test vectors 3 and 4 as constants, and also reads PROOF, terms, the proof and signature extensions, verifies each BRC-77
+  bytes of the amendment's test vector 3 as a constant, verifies each BRC-77
   signature from scratch (BRC-42 key derivation and ECDSA over secp256k1 in
-  BigInt arithmetic, Node.js built-ins only), rebuilds the sheet from its
+  BigInt arithmetic, Node.js built-ins only), and for the postage vectors
+  reads PROOF, terms and the proof extension, rebuilds the sheet from its
   pieces, and reads the carrier: it spends the stamp, pays no fee, and cannot
   be mined (sequence 0, lock time 4102444800).
 
