@@ -3,7 +3,7 @@
   "name": "Multicast topic interest, wire version 1: signed mode, terms, proof extension, PROOF, and version 0 interop",
   "version": "2.0.0",
   "wireVersion": 1,
-  "note": "Bytes come from the reference encoders. Signatures are BRC-77 signatures made to anyone by the minter key of the postage vectors, with a key id fixed per vector so the corpus is reproducible; a sender's key id is random. The carrier and the sheet are bcommon's topic interest postage vectors, copied byte for byte. Wire version 1 changes nothing in version 0 messages: an implementation passes both this corpus and multicast-interest-v1.json.",
+  "note": "Bytes come from the reference encoders. Signatures are BRC-77 signatures made to anyone by the minter key of the postage vectors, with a key id fixed per vector so the corpus is reproducible; a sender's key id is random. The carrier and the sheet are bcommon's topic interest postage vectors, copied byte for byte. Vectors marked printedInTheText are the BRC's own test vectors 3 and 4, asserted byte for byte. Wire version 1 changes nothing in version 0 messages: an implementation passes both this corpus and multicast-interest-v1.json.",
   "reference_impl": {
     "signatureTermsPostage": "github.com/lightwebinc/bcommon@v0.58.1",
     "wire": "github.com/lightwebinc/shard-common@v0.31.2"
@@ -74,6 +74,7 @@
         "version": 1
       },
       "hex": "e3e1f3e802bf510701000000000000000123456789abcdefffc6762020336b01000000000000200100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087008c424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c006412215726245c2f82b2d2465e102445e3ea7d7c0d47dab01f1b3f11c70278bf304402202877f7fbd4db572ffa0af772a1b45886e01591b7240986e980d72b9f2bb5cfe002205437918410c97c1cf26f5383ee320596d0da64beb5d31a0621b242ba26f90605",
+      "printedInTheText": true,
       "heldTopics": []
     },
     {
@@ -118,6 +119,7 @@
         "version": 1
       },
       "hex": "e3e1f3e802bf520001000000000000000123456789abcdefffc6762020336b0100000000000020010000000000002001000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1006003b01027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f0000100000000",
+      "printedInTheText": true,
       "heldTopics": []
     },
     {
@@ -606,7 +608,7 @@
     },
     {
       "id": "brc223.v0.announce.proof-extension",
-      "clause": "Version 0 Interop; Extensions, the critical bit",
+      "clause": "Versions; Extensions, the critical bit",
       "kind": "announce",
       "fields": {
         "count": 1,
@@ -639,7 +641,7 @@
     },
     {
       "id": "brc223.v0.ack.proof-extension-unsupported",
-      "clause": "Version 0 Interop; Statuses",
+      "clause": "Versions; Statuses",
       "kind": "ack",
       "fields": {
         "body": true,
@@ -671,7 +673,7 @@
     },
     {
       "id": "brc223.v0.proof.whole-object",
-      "clause": "Version 0 Interop; PROOF",
+      "clause": "Versions; PROOF",
       "kind": "proof",
       "fields": {
         "count": 0,
@@ -693,7 +695,7 @@
     },
     {
       "id": "brc223.v1.ack.version-to-a-version-0-proof",
-      "clause": "Version 0 Interop; ACK",
+      "clause": "Versions; ACK",
       "kind": "ack",
       "fields": {
         "body": false,

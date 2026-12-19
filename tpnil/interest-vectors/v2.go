@@ -329,6 +329,9 @@ func describe2(kind string, b []byte) (map[string]any, []byte, error) {
 	return f, again, err
 }
 
+// printed are the vectors the BRC-223 text prints (Test Vectors 3 and 4).
+var printed = map[string]bool{"brc223.v1.digest.signed-probe-asking-terms": true, "brc223.v1.ack.terms": true}
+
 func build2() corpus2 {
 	obj := readObjects()
 	sheet := must(hex.DecodeString(obj.Sheet.Hex))
@@ -387,11 +390,11 @@ func build2() corpus2 {
 			enc(&interest.Ack{Header: interest.Header{Version: 1, Result: interest.ResultSignature, SenderID: sender, Token: token, Seq: 0x2002},
 				LifetimeMin: 30, LifetimeDefault: 300, LifetimeMax: 3600}), nil},
 		{"brc223.v1.ack.unsupported-object", "PROOF; ACK; Statuses", "ack", ack(1, 0x2004, 0, none, status(interest.StatusUnsupported), nil), []string{}},
-		{"brc223.v0.announce.proof-extension", "Version 0 Interop; Extensions, the critical bit", "announce",
+		{"brc223.v0.announce.proof-extension", "Versions; Extensions, the critical bit", "announce",
 			enc(&interest.Announce{Header: hdr(0, 0, 0x200C), Records: []interest.Record{{Topic: example, Lifetime: 300, Ext: recordProof}}}), nil},
-		{"brc223.v0.ack.proof-extension-unsupported", "Version 0 Interop; Statuses", "ack", ack(0, 0x200C, 0, none, status(interest.StatusUnsupported), nil), []string{}},
-		{"brc223.v0.proof.whole-object", "Version 0 Interop; PROOF", "proof", enc(piece(0, 0x200D, 0, len(sheet))), nil},
-		{"brc223.v1.ack.version-to-a-version-0-proof", "Version 0 Interop; ACK", "ack",
+		{"brc223.v0.ack.proof-extension-unsupported", "Versions; Statuses", "ack", ack(0, 0x200C, 0, none, status(interest.StatusUnsupported), nil), []string{}},
+		{"brc223.v0.proof.whole-object", "Versions; PROOF", "proof", enc(piece(0, 0x200D, 0, len(sheet))), nil},
+		{"brc223.v1.ack.version-to-a-version-0-proof", "Versions; ACK", "ack",
 			enc(&interest.Ack{Header: interest.Header{Version: 1, Result: interest.ResultVersion, SenderID: sender, Seq: 0x200D}}), nil},
 		{"brc223.v1.terms", "Terms", "terms", terms, nil},
 	}
@@ -401,6 +404,7 @@ func build2() corpus2 {
 		Note: "Bytes come from the reference encoders. Signatures are BRC-77 signatures made to anyone by the minter key of " +
 			"the postage vectors, with a key id fixed per vector so the corpus is reproducible; a sender's key id is random. " +
 			"The carrier and the sheet are bcommon's topic interest postage vectors, copied byte for byte. " +
+			"Vectors marked printedInTheText are the BRC's own test vectors 3 and 4, asserted byte for byte. " +
 			"Wire version 1 changes nothing in version 0 messages: an implementation passes both this corpus and multicast-interest-v1.json.",
 		Reference: map[string]string{"wire": "github.com/lightwebinc/shard-common@" + modVersion("github.com/lightwebinc/shard-common"),
 			"signatureTermsPostage": strings.Split(obj.Source, " ")[0]},
@@ -424,7 +428,7 @@ func build2() corpus2 {
 		if it.held != nil {
 			held = &it.held
 		}
-		c.Vectors = append(c.Vectors, vector{ID: it.id, Clause: it.clause, Kind: it.kind, Fields: fields, Hex: hex.EncodeToString(it.bytes), Held: held})
+		c.Vectors = append(c.Vectors, vector{ID: it.id, Clause: it.clause, Kind: it.kind, Fields: fields, Hex: hex.EncodeToString(it.bytes), Held: held, FromText: printed[it.id]})
 	}
 
 	unsignedFinish := enc(piece(1, 0x2004, cut, len(sheet)))

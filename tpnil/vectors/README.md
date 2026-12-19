@@ -92,12 +92,12 @@ no version 0 message, so an implementation passes both corpora.
 
 | Vectors | Clause | Covers |
 | --- | --- | --- |
-| `brc223.v1.digest.*` | DIGEST, Signed Mode | A signed probe asking for terms (flag 0x04), a signed refresh: the DIGEST extension area |
+| `brc223.v1.digest.*` | DIGEST, Signed Mode | A signed probe asking for terms (flag 0x04): the text's test vector 3. A signed refresh |
 | `brc223.v1.announce.*` | ANNOUNCE, Signed Mode, Proof | A signed ANNOUNCE, and one whose record carries a proof extension (0x88, kind 1: a postage carrier) |
 | `brc223.v1.proof.*` | PROOF | A sheet of stamps (object kind 1) in two signed pieces |
-| `brc223.v1.ack.*` | ACK, Statuses, Terms | Terms (0x06), proof required (0x07), a piece taken, the finishing piece answered OK, served, a matching digest, proof ending (0x83), proof unknown (0x08), proof refused (0x09), result 7, unsupported (0x05) at a hop that takes no proof objects |
+| `brc223.v1.ack.*` | ACK, Statuses, Terms | Terms (0x06, the text's test vector 4), proof required (0x07), a piece taken, the finishing piece answered OK, served, a matching digest, proof ending (0x83), proof unknown (0x08), proof refused (0x09), result 7, unsupported (0x05) at a hop that takes no proof objects |
 | `brc223.v1.terms` | Terms | The terms value alone, 59 bytes |
-| `brc223.v0.*`, `brc223.v1.ack.version-*` | Version 0 interop | A version 0 ANNOUNCE with a proof extension, refused unsupported; a version 0 PROOF, answered with result 5 |
+| `brc223.v0.*`, `brc223.v1.ack.version-*` | Versions | A version 0 ANNOUNCE with a proof extension, refused unsupported; a version 0 PROOF, answered with result 5 |
 | `invalid` | Header, PROOF, Signed Mode, Terms | 11 inputs: 4 datagrams a decoder rejects, 5 signatures a hop does not take (not last, empty, trailing bytes after the DER, made to a recipient, over other bytes), 2 terms values |
 
 `objects` holds the proof objects: the sheet and the carrier of the topic
@@ -114,8 +114,8 @@ the wire carries it.
   vectors of bcommon v0.58.1. It then replays the scenario through a real
   `interest.Receiver` and requires its answers to be the corpus ACKs, token
   aside. `go run . gen2` regenerates the corpus, with the same bytes each time.
-- **Independent**: the same `verify-interest.mjs`, given this file, also reads
-  PROOF, terms, the proof and signature extensions, verifies each BRC-77
+- **Independent**: the same `verify-interest.mjs`, given this file, holds the
+  bytes of the text's test vectors 3 and 4 as constants, and also reads PROOF, terms, the proof and signature extensions, verifies each BRC-77
   signature from scratch (BRC-42 key derivation and ECDSA over secp256k1 in
   BigInt arithmetic, Node.js built-ins only), rebuilds the sheet from its
   pieces, and reads the carrier: it spends the stamp, pays no fee, and cannot

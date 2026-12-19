@@ -8,7 +8,8 @@
 // three test vectors as constants, and requires every invalid input to be
 // rejected.
 //
-// For the wire version 1 corpus it also reads PROOF, the terms value, the
+// For the wire version 1 corpus it holds the text's test vectors 3 and 4 as
+// constants, and also reads PROOF, the terms value, the
 // proof extension and the signature extension, verifies every BRC-77
 // signature from scratch (BRC-42 key derivation and ECDSA over secp256k1, in
 // BigInt arithmetic written here), rebuilds the sheet from its PROOF pieces,
@@ -55,6 +56,27 @@ const PRINTED = {
     '0000001e' + '0000012c' + '00000e10' + '0000' + '80' + '00',
   'brc223.scope.list':
     '01' + '08' + '00' + '00' + '01000000000000000000000000000000' + '0002' + '1001' + '10fe',
+};
+// Wire version 1: the text's test vectors 3 and 4, typed from the text.
+const PRINTED_V1 = {
+  'brc223.v1.digest.signed-probe-asking-terms':
+    'e3e1f3e8' + '02bf' + '51' + '07' + '01' + '00' + '00' + '00' + '0000' + '0000' +
+    '0123456789abcdef' + 'ffc6762020336b01' + '0000000000002001' +
+    '0000000000000000' + '00000000' + '00000000' +
+    '0000000000000000000000000000000000000000000000000000000000000000' +
+    '87' + '008c' + '42423301' +
+    '0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c' + '00' +
+    '6412215726245c2f82b2d2465e102445e3ea7d7c0d47dab01f1b3f11c70278bf' +
+    '304402202877f7fbd4db572ffa0af772a1b45886e01591b7240986e980d72b9f2bb5cfe0' +
+    '02205437918410c97c1cf26f5383ee320596d0da64beb5d31a0621b242ba26f90605',
+  'brc223.v1.ack.terms':
+    'e3e1f3e8' + '02bf' + '52' + '00' + '01' + '00' + '00' + '00' + '0000' + '0000' +
+    '0123456789abcdef' + 'ffc6762020336b01' + '0000000000002001' +
+    '0000000000002001' + '00000000' + '00000000' +
+    '0000000000000000000000000000000000000000000000000000000000000000' +
+    '0000001e' + '0000012c' + '00000e10' + '06' + '003b' + '01' +
+    '027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007' +
+    '07' + '02' + '01' + '00000000000003e8' + '00000e10' + '000003f0' + '00010000' + '0000',
 };
 const PRINTED_SCOPE_GEN = '89b344fc';
 const PRINTED_GROUP_OF_TM_EXAMPLE = '10a3';
@@ -449,7 +471,7 @@ for (const v of corpus.vectors) {
   try {
     const buf = fromHex(v.hex);
     if (v.printedInTheText) {
-      if (PRINTED[v.id] !== v.hex) throw new Error('the bytes are not the bytes printed in the BRC text');
+      if ((WIRE >= 1 ? PRINTED_V1 : PRINTED)[v.id] !== v.hex) throw new Error('the bytes are not the bytes printed in the BRC text');
       seen.add(v.id);
     }
     const got = DECODERS[v.kind](buf, corpus.topics);
@@ -494,7 +516,7 @@ for (const v of corpus.vectors) {
     fail(v.id, e.message);
   }
 }
-if (WIRE < 1) for (const id of Object.keys(PRINTED)) if (!seen.has(id)) fail(id, 'a vector printed in the BRC text is missing from the corpus');
+for (const id of Object.keys(WIRE >= 1 ? PRINTED_V1 : PRINTED)) if (!seen.has(id)) fail(id, 'a vector printed in the BRC text is missing from the corpus');
 if (WIRE >= 1) {
   // The version 1 pieces, in any order, make the sheet whole.
   const sheet = fromHex(corpus.objects.sheet.hex), made = Buffer.alloc(sheet.length);
