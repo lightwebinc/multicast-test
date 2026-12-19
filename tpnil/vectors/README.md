@@ -35,9 +35,8 @@ writes anything.
 
 [`multicast-interest-v1.json`](multicast-interest-v1.json) is a conformance
 corpus for the Multicast Topic Interest Protocol, the control protocol a host
-uses to tell the next hop which topics it wants. The text is proposed as
-BRC-223 (BRCs pull request 391, commit `8c1a7f4d`); it is not merged, so the
-corpus names the proposal and not a published standard.
+uses to tell the next hop which topics it wants: BRC-223 at wire version 0,
+merged as BRCs pull request 391 (commit `8c1a7f4d`).
 
 | Vectors | Clause | Covers |
 | --- | --- | --- |
@@ -53,12 +52,12 @@ corpus names the proposal and not a published standard.
 The same two-oracle rule applies:
 
 - **Reference**: `cd tpnil/interest-vectors && go run . check ../vectors/multicast-interest-v1.json`
-  decodes every input with shard-common v0.29.0 and compares each field with
+  decodes every input with shard-common v0.31.2 and compares each field with
   the corpus. It encodes each ANNOUNCE, DIGEST, ACK, RESYNC and delivery
   address again and requires the same bytes, and builds each scope again to
   say whether it is in the form a receiver sends. `go run . gen` regenerates
   the corpus. It is its own Go module because the rest of this repository pins
-  an earlier shard-common.
+  an earlier shard-common. The bytes are unchanged since shard-common v0.29.0.
 - **Independent**: `node tpnil/vectors/verify-interest.mjs tpnil/vectors/multicast-interest-v1.json`
   decodes from the layouts in the text alone. It recomputes each TopicID
   (SHA-256 of the name), the set digest of every vector that states its held
@@ -83,6 +82,55 @@ Limits, stated so the corpus is not read for more than it shows:
   an area as `null`.
 - ScopeGen is recorded only for a scope in the form a receiver sends. A
   sender takes it from the ACK and never computes it.
+
+### Wire version 1
+
+[`multicast-interest-v2.json`](multicast-interest-v2.json) covers what wire
+version 1 adds to BRC-223: signed mode, the terms a hop offers, proofs, and
+what a version 1 hop and a version 0 peer say to each other. Version 1 changes
+no version 0 message, so an implementation passes both corpora.
+
+| Vectors | Clause | Covers |
+| --- | --- | --- |
+| `brc223.v1.digest.*` | DIGEST, Signed Mode | A signed probe asking for terms (flag 0x04), a signed refresh: the DIGEST extension area |
+| `brc223.v1.announce.*` | ANNOUNCE, Signed Mode, Proof | A signed ANNOUNCE, and one whose record carries a proof extension (0x88, kind 1: a postage carrier) |
+| `brc223.v1.proof.*` | PROOF | A sheet of stamps (object kind 1) in two signed pieces |
+| `brc223.v1.ack.*` | ACK, Statuses, Terms | Terms (0x06), proof required (0x07), a piece taken, the finishing piece answered OK, served, a matching digest, proof ending (0x83), proof unknown (0x08), proof refused (0x09), result 7, unsupported (0x05) at a hop that takes no proof objects |
+| `brc223.v1.terms` | Terms | The terms value alone, 59 bytes |
+| `brc223.v0.*`, `brc223.v1.ack.version-*` | Version 0 interop | A version 0 ANNOUNCE with a proof extension, refused unsupported; a version 0 PROOF, answered with result 5 |
+| `invalid` | Header, PROOF, Signed Mode, Terms | 11 inputs: 4 datagrams a decoder rejects, 5 signatures a hop does not take (not last, empty, trailing bytes after the DER, made to a recipient, over other bytes), 2 terms values |
+
+`objects` holds the proof objects: the sheet and the carrier of the topic
+interest case of bcommon's Internet Postage vectors
+(`bcommon/testdata/vectors/postage-v1.json`, cases `interest sheet` and
+`interest: pass on a held sheet`), copied byte for byte, with the file's
+SHA-256. Those vectors test the postage check itself; this corpus tests how
+the wire carries it.
+
+- **Reference**: `cd tpnil/interest-vectors && go run . check2 ../vectors/multicast-interest-v2.json`
+  decodes and encodes every input with shard-common v0.31.2, verifies every
+  signature with bcommon's `interestsig` (the check a hop runs), parses the
+  terms with bcommon's `door`, and checks `objects` against the postage
+  vectors of bcommon v0.58.1. It then replays the scenario through a real
+  `interest.Receiver` and requires its answers to be the corpus ACKs, token
+  aside. `go run . gen2` regenerates the corpus, with the same bytes each time.
+- **Independent**: the same `verify-interest.mjs`, given this file, also reads
+  PROOF, terms, the proof and signature extensions, verifies each BRC-77
+  signature from scratch (BRC-42 key derivation and ECDSA over secp256k1 in
+  BigInt arithmetic, Node.js built-ins only), rebuilds the sheet from its
+  pieces, and reads the carrier: it spends the stamp, pays no fee, and cannot
+  be mined (sequence 0, lock time 4102444800).
+
+Limits:
+
+- A sender's BRC-77 key id is random. The corpus fixes one per vector so it
+  is reproducible; the signatures verify either way.
+- The authorizer in the receiver replay is the smallest the scenario needs:
+  it verifies signatures, asks for a proof for every topic past a quota of 0,
+  and takes any proof and any object. Whether a carrier and a sheet pass the
+  postage check is bcommon's to show, in its own vectors.
+- Proof kinds 2 (channel) and 3 (contract), and object kinds 2 to 4, have no
+  vectors: nothing takes them yet.
 
 Copyright 2026 Lightweb Inc. (https://lightweb.net). Licensed under the Apache
 License, Version 2.0.

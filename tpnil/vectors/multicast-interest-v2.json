@@ -1,0 +1,809 @@
+{
+  "id": "transport.multicast-interest-v2",
+  "name": "Multicast topic interest, wire version 1: signed mode, terms, proof extension, PROOF, and version 0 interop",
+  "version": "2.0.0",
+  "wireVersion": 1,
+  "note": "Bytes come from the reference encoders. Signatures are BRC-77 signatures made to anyone by the minter key of the postage vectors, with a key id fixed per vector so the corpus is reproducible; a sender's key id is random. The carrier and the sheet are bcommon's topic interest postage vectors, copied byte for byte. Wire version 1 changes nothing in version 0 messages: an implementation passes both this corpus and multicast-interest-v1.json.",
+  "reference_impl": {
+    "signatureTermsPostage": "github.com/lightwebinc/bcommon@v0.58.1",
+    "wire": "github.com/lightwebinc/shard-common@v0.31.2"
+  },
+  "standardSource": {
+    "path": "transactions/0223.md",
+    "repository": "https://github.com/bsv-blockchain/BRCs",
+    "status": "BRC-223 is merged at wire version 0; this corpus follows the wire version 1 amendment"
+  },
+  "companion": "multicast-interest-v1.json",
+  "license": "Apache-2.0",
+  "contributor": "Lightweb Inc.",
+  "topics": {
+    "tm_example": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee",
+    "vector topic": "fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c2"
+  },
+  "objects": {
+    "source": "github.com/lightwebinc/bcommon@v0.58.1 testdata/vectors/postage-v1.json",
+    "sourceSha256": "f1c599a72ecf31191ed17af3d4a6eb6f4ea9edf8d18ebf9e1d65d935e1de9104",
+    "minterIdentity": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c",
+    "doorIdentity": "027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007",
+    "stampValue": 1000,
+    "sheet": {
+      "case": "sheets: interest sheet",
+      "hex": "01010101ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0200beef016601020002ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0100373737373737373737373737373737373737373737373737373737373737373701010001000000016f61c04edcee58ba6ae30b4086c4b4c2f96ae4beed78db4da9deb2fc56f64081060000006b483045022100bfc11dbf1dbddffcbc0e4baaa0a618e6f0e7dbec6b9e2f8a77f30259489da2520220013b222dac7513fb31167478f23ae377095b800896f70aaa91ee69ce64bb64e841210324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac00000000",
+      "sha256": "b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc",
+      "txid": "6b617adca42a7c65226325867f7a2b63562a08898c2779e93de0b1fd8a51cecc"
+    },
+    "carrier": {
+      "case": "onSheets: interest: pass on a held sheet",
+      "hex": "0100000001ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0000000049483045022100ec60a0e029d43e42fea9803325a7cf292f21528aae6a203f8f3ea1449a8102c802200a8f09bde20a87388777ec9958bdf270c72c17078cdbae3d31fcb7e7b55410f7410000000001e803000000000000e72102039b458fcdd3b9b07ac0aaa2172e6b343034673391bd3479ac72149d02815529ac4c7a74697201fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000463044022044f480d4d35f1e5f443ae447336410905a6932ba45b657437296575766d143d4022007b1e2fffddbcd8931b0cbc9293f997d1251acad15fd91ab7fd1446f61fe6e406d005786f4",
+      "txid": "fce728012dd1da9e8deb3b2244bddc8c4bfafca3255af5f148899025edc9d7d7",
+      "spends": "6b617adca42a7c65226325867f7a2b63562a08898c2779e93de0b1fd8a51cecc:0",
+      "sequence": 0,
+      "lockTime": 4102444800,
+      "outputs": 1,
+      "value": 1000
+    }
+  },
+  "vectors": [
+    {
+      "id": "brc223.v1.digest.signed-probe-asking-terms",
+      "clause": "DIGEST; Header flags; Signed Mode; Terms",
+      "kind": "digest",
+      "fields": {
+        "count": 0,
+        "extensions": [
+          {
+            "type": 135,
+            "valueHex": "424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c006412215726245c2f82b2d2465e102445e3ea7d7c0d47dab01f1b3f11c70278bf304402202877f7fbd4db572ffa0af772a1b45886e01591b7240986e980d72b9f2bb5cfe002205437918410c97c1cf26f5383ee320596d0da64beb5d31a0621b242ba26f90605"
+          }
+        ],
+        "flags": 7,
+        "hops": 0,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002001",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "signature": {
+          "derHex": "304402202877f7fbd4db572ffa0af772a1b45886e01591b7240986e980d72b9f2bb5cfe002205437918410c97c1cf26f5383ee320596d0da64beb5d31a0621b242ba26f90605",
+          "keyId": "6412215726245c2f82b2d2465e102445e3ea7d7c0d47dab01f1b3f11c70278bf",
+          "signedLength": 88,
+          "signerKey": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c"
+        },
+        "since": "0000000000000000",
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf510701000000000000000123456789abcdefffc6762020336b01000000000000200100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000087008c424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c006412215726245c2f82b2d2465e102445e3ea7d7c0d47dab01f1b3f11c70278bf304402202877f7fbd4db572ffa0af772a1b45886e01591b7240986e980d72b9f2bb5cfe002205437918410c97c1cf26f5383ee320596d0da64beb5d31a0621b242ba26f90605",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v1.ack.terms",
+      "clause": "ACK; Terms",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 0,
+        "extensions": [
+          {
+            "type": 6,
+            "valueHex": "01027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f0000100000000"
+          }
+        ],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002001",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002001",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [],
+        "terms": {
+          "accepts": 7,
+          "door": "027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007",
+          "flags": 1,
+          "floor": 1000,
+          "lanePort": 0,
+          "maxAge": 1008,
+          "maxObject": 65536,
+          "period": 3600,
+          "requires": 2,
+          "version": 1
+        },
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000000000123456789abcdefffc6762020336b0100000000000020010000000000002001000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1006003b01027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f0000100000000",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v1.announce.signed",
+      "clause": "ANNOUNCE; Signed Mode",
+      "kind": "announce",
+      "fields": {
+        "count": 1,
+        "extensions": [
+          {
+            "type": 135,
+            "valueHex": "424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd433045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a1"
+          }
+        ],
+        "flags": 0,
+        "hops": 0,
+        "records": [
+          {
+            "extensions": [],
+            "lifetime": 300,
+            "topicId": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee"
+          }
+        ],
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002002",
+        "signature": {
+          "derHex": "3045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a1",
+          "keyId": "c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd43",
+          "signedLength": 78,
+          "signerKey": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c"
+        },
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002002a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd433045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a1"
+    },
+    {
+      "id": "brc223.v1.ack.proof-required",
+      "clause": "ACK; Statuses",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002002",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002002",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 7
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000100000123456789abcdefffc6762020336b0100000000000020020000000000002002000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1000000700",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v1.proof.sheet-first-piece",
+      "clause": "PROOF; Signed Mode",
+      "kind": "proof",
+      "fields": {
+        "count": 0,
+        "extensions": [
+          {
+            "type": 135,
+            "valueHex": "424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c0053bedefdf1b372c3c0fa7de8b938adaf27a02f032fd92bdd6fd6a001b080a40a304402203f0447877ef87f00f89c26cc35d2ea2b2b2cb543c5e356e8e6b767558d1c8a6f022008bd1123edbe4f4047ec0fc0f5d6a0a1bcd95fa15db6852e73dc2f3285becb32"
+          }
+        ],
+        "flags": 0,
+        "hash": "b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc",
+        "hops": 0,
+        "kind": 1,
+        "offset": 0,
+        "pieceLen": 256,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002003",
+        "signature": {
+          "derHex": "304402203f0447877ef87f00f89c26cc35d2ea2b2b2cb543c5e356e8e6b767558d1c8a6f022008bd1123edbe4f4047ec0fc0f5d6a0a1bcd95fa15db6852e73dc2f3285becb32",
+          "keyId": "53bedefdf1b372c3c0fa7de8b938adaf27a02f032fd92bdd6fd6a001b080a40a",
+          "signedLength": 342,
+          "signerKey": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c"
+        },
+        "token": "ffc6762020336b01",
+        "total": 454,
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200301000000000001c600000000b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc010001010101ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0200beef016601020002ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0100373737373737373737373737373737373737373737373737373737373737373701010001000000016f61c04edcee58ba6ae30b4086c4b4c2f96ae4beed78db4da9deb2fc56f64081060000006b483045022100bfc11dbf1dbddffcbc0e4baaa0a618e6f0e7dbec6b9e2f8a77f30259489da2520220013b222dac7513fb31167478f23ae377095b800896f70aaa91ee69ce64bb64e841210324653eac434488002cc06bbfb7f10fe18991e35f9fe4302d87008c424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c0053bedefdf1b372c3c0fa7de8b938adaf27a02f032fd92bdd6fd6a001b080a40a304402203f0447877ef87f00f89c26cc35d2ea2b2b2cb543c5e356e8e6b767558d1c8a6f022008bd1123edbe4f4047ec0fc0f5d6a0a1bcd95fa15db6852e73dc2f3285becb32"
+    },
+    {
+      "id": "brc223.v1.ack.piece-taken",
+      "clause": "PROOF; ACK",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 0,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002003",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002003",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000000000123456789abcdefffc6762020336b0100000000000020030000000000002003000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e10",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v1.proof.sheet-finishing-piece",
+      "clause": "PROOF; Signed Mode",
+      "kind": "proof",
+      "fields": {
+        "count": 0,
+        "extensions": [
+          {
+            "type": 135,
+            "valueHex": "424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c0069b1ac27662b4baa7de1dfcb05c8679dee3c1b73744d62f7874ea5fca3c1b37930450221008531cfe83729f24e619d37dd71304c43fdb93a09b743f4601351d28ce6e57ac502207bc03ec37e6b66d27e67c7854bbc5abf40c732c7e0b8ca4746ca1699b6c5ee10"
+          }
+        ],
+        "flags": 0,
+        "hash": "b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc",
+        "hops": 0,
+        "kind": 1,
+        "offset": 256,
+        "pieceLen": 198,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002004",
+        "signature": {
+          "derHex": "30450221008531cfe83729f24e619d37dd71304c43fdb93a09b743f4601351d28ce6e57ac502207bc03ec37e6b66d27e67c7854bbc5abf40c732c7e0b8ca4746ca1699b6c5ee10",
+          "keyId": "69b1ac27662b4baa7de1dfcb05c8679dee3c1b73744d62f7874ea5fca3c1b379",
+          "signedLength": 284,
+          "signerKey": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c"
+        },
+        "token": "ffc6762020336b01",
+        "total": 454,
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c600000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00c6bea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac0000000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c0069b1ac27662b4baa7de1dfcb05c8679dee3c1b73744d62f7874ea5fca3c1b37930450221008531cfe83729f24e619d37dd71304c43fdb93a09b743f4601351d28ce6e57ac502207bc03ec37e6b66d27e67c7854bbc5abf40c732c7e0b8ca4746ca1699b6c5ee10"
+    },
+    {
+      "id": "brc223.v1.ack.object-kept",
+      "clause": "PROOF; ACK; Statuses",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002004",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002004",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 0
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000100000123456789abcdefffc6762020336b0100000000000020040000000000002004000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1000000000",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v1.announce.signed-with-carrier",
+      "clause": "ANNOUNCE; Proof; Signed Mode",
+      "kind": "announce",
+      "fields": {
+        "count": 1,
+        "extensions": [
+          {
+            "type": 135,
+            "valueHex": "424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00eef620133eb564b1ac94812616546a9bcf7ca28b8b6b502d2b28ccb2c15fb3883045022100c2dfe06e5e59e34cef3727600ba636eed5134379d2044bd2c6ca203e6666bdfd022077a10383e5d6f6500dc229cc6bf3e8777a69335d6c0c7a9ff02b09af3b728c40"
+          }
+        ],
+        "flags": 0,
+        "hops": 0,
+        "records": [
+          {
+            "extensions": [
+              {
+                "type": 136,
+                "valueHex": "010100000001ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0000000049483045022100ec60a0e029d43e42fea9803325a7cf292f21528aae6a203f8f3ea1449a8102c802200a8f09bde20a87388777ec9958bdf270c72c17078cdbae3d31fcb7e7b55410f7410000000001e803000000000000e72102039b458fcdd3b9b07ac0aaa2172e6b343034673391bd3479ac72149d02815529ac4c7a74697201fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000463044022044f480d4d35f1e5f443ae447336410905a6932ba45b657437296575766d143d4022007b1e2fffddbcd8931b0cbc9293f997d1251acad15fd91ab7fd1446f61fe6e406d005786f4"
+              }
+            ],
+            "lifetime": 300,
+            "proof": {
+              "carrierTxid": "fce728012dd1da9e8deb3b2244bddc8c4bfafca3255af5f148899025edc9d7d7",
+              "kind": 1
+            },
+            "topicId": "fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c2"
+          }
+        ],
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002005",
+        "signature": {
+          "derHex": "3045022100c2dfe06e5e59e34cef3727600ba636eed5134379d2044bd2c6ca203e6666bdfd022077a10383e5d6f6500dc229cc6bf3e8777a69335d6c0c7a9ff02b09af3b728c40",
+          "keyId": "eef620133eb564b1ac94812616546a9bcf7ca28b8b6b502d2b28ccb2c15fb388",
+          "signedLength": 446,
+          "signerKey": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c"
+        },
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002005fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20000012c017088016d010100000001ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0000000049483045022100ec60a0e029d43e42fea9803325a7cf292f21528aae6a203f8f3ea1449a8102c802200a8f09bde20a87388777ec9958bdf270c72c17078cdbae3d31fcb7e7b55410f7410000000001e803000000000000e72102039b458fcdd3b9b07ac0aaa2172e6b343034673391bd3479ac72149d02815529ac4c7a74697201fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000463044022044f480d4d35f1e5f443ae447336410905a6932ba45b657437296575766d143d4022007b1e2fffddbcd8931b0cbc9293f997d1251acad15fd91ab7fd1446f61fe6e406d005786f487008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00eef620133eb564b1ac94812616546a9bcf7ca28b8b6b502d2b28ccb2c15fb3883045022100c2dfe06e5e59e34cef3727600ba636eed5134379d2044bd2c6ca203e6666bdfd022077a10383e5d6f6500dc229cc6bf3e8777a69335d6c0c7a9ff02b09af3b728c40"
+    },
+    {
+      "id": "brc223.v1.ack.served",
+      "clause": "ACK",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 0,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002005",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002005",
+        "setCount": 1,
+        "setDigest": "fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c2",
+        "statuses": [],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000000000123456789abcdefffc6762020336b01000000000000200500000000000020050000000100000000fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20000001e0000012c00000e10",
+      "heldTopics": [
+        "vector topic"
+      ]
+    },
+    {
+      "id": "brc223.v1.ack.proof-ending",
+      "clause": "ACK; Statuses",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002006",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002006",
+        "setCount": 1,
+        "setDigest": "fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c2",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 131
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000100000123456789abcdefffc6762020336b01000000000000200600000000000020060000000100000000fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20000001e0000012c00000e1000008300",
+      "heldTopics": [
+        "vector topic"
+      ]
+    },
+    {
+      "id": "brc223.v1.digest.signed-refresh",
+      "clause": "DIGEST; Signed Mode",
+      "kind": "digest",
+      "fields": {
+        "count": 0,
+        "extensions": [
+          {
+            "type": 135,
+            "valueHex": "424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c003502a09059a281c86842fd4eca8cca7b9588a688cf42538d5573e95bfee2a7fb3044022000cb29e9f9966e775a257d4c0062e87795d2ba785620b1e78e5ab8dcfb292d9e022073f9df28ebe8c9fc2b62e213a8b4535984e677ae1bb253a84c390b21807bb06c"
+          }
+        ],
+        "flags": 0,
+        "hops": 0,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002007",
+        "setCount": 1,
+        "setDigest": "fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c2",
+        "signature": {
+          "derHex": "3044022000cb29e9f9966e775a257d4c0062e87795d2ba785620b1e78e5ab8dcfb292d9e022073f9df28ebe8c9fc2b62e213a8b4535984e677ae1bb253a84c390b21807bb06c",
+          "keyId": "3502a09059a281c86842fd4eca8cca7b9588a688cf42538d5573e95bfee2a7fb",
+          "signedLength": 88,
+          "signerKey": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c"
+        },
+        "since": "0000000000000000",
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf510001000000000000000123456789abcdefffc6762020336b01000000000000200700000000000000000000000100000000fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c287008c424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c003502a09059a281c86842fd4eca8cca7b9588a688cf42538d5573e95bfee2a7fb3044022000cb29e9f9966e775a257d4c0062e87795d2ba785620b1e78e5ab8dcfb292d9e022073f9df28ebe8c9fc2b62e213a8b4535984e677ae1bb253a84c390b21807bb06c",
+      "heldTopics": [
+        "vector topic"
+      ]
+    },
+    {
+      "id": "brc223.v1.ack.digest-matches",
+      "clause": "DIGEST; ACK",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 0,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002007",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002007",
+        "setCount": 1,
+        "setDigest": "fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c2",
+        "statuses": [],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000000000123456789abcdefffc6762020336b01000000000000200700000000000020070000000100000000fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20000001e0000012c00000e10",
+      "heldTopics": [
+        "vector topic"
+      ]
+    },
+    {
+      "id": "brc223.v1.ack.proof-unknown",
+      "clause": "PROOF; ACK; Statuses",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002008",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002008",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 8
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000100000123456789abcdefffc6762020336b0100000000000020080000000000002008000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1000000800",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v1.ack.proof-refused",
+      "clause": "ACK; Statuses",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002009",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002009",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 9
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000100000123456789abcdefffc6762020336b0100000000000020090000000000002009000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1000000900",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v1.ack.signature",
+      "clause": "ACK; Signed Mode",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 0,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000000000",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 7,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002002",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000700000000000123456789abcdefffc6762020336b0100000000000020020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e10"
+    },
+    {
+      "id": "brc223.v1.ack.unsupported-object",
+      "clause": "PROOF; ACK; Statuses",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "0000000000002004",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "0000000000002004",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 5
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000000000100000123456789abcdefffc6762020336b0100000000000020040000000000002004000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1000000500",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v0.announce.proof-extension",
+      "clause": "Version 0 Interop; Extensions, the critical bit",
+      "kind": "announce",
+      "fields": {
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "records": [
+          {
+            "extensions": [
+              {
+                "type": 136,
+                "valueHex": "010100000001ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0000000049483045022100ec60a0e029d43e42fea9803325a7cf292f21528aae6a203f8f3ea1449a8102c802200a8f09bde20a87388777ec9958bdf270c72c17078cdbae3d31fcb7e7b55410f7410000000001e803000000000000e72102039b458fcdd3b9b07ac0aaa2172e6b343034673391bd3479ac72149d02815529ac4c7a74697201fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000463044022044f480d4d35f1e5f443ae447336410905a6932ba45b657437296575766d143d4022007b1e2fffddbcd8931b0cbc9293f997d1251acad15fd91ab7fd1446f61fe6e406d005786f4"
+              }
+            ],
+            "lifetime": 300,
+            "proof": {
+              "carrierTxid": "fce728012dd1da9e8deb3b2244bddc8c4bfafca3255af5f148899025edc9d7d7",
+              "kind": 1
+            },
+            "topicId": "a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee"
+          }
+        ],
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "000000000000200c",
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf500000000000000100000123456789abcdefffc6762020336b01000000000000200ca34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c017088016d010100000001ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0000000049483045022100ec60a0e029d43e42fea9803325a7cf292f21528aae6a203f8f3ea1449a8102c802200a8f09bde20a87388777ec9958bdf270c72c17078cdbae3d31fcb7e7b55410f7410000000001e803000000000000e72102039b458fcdd3b9b07ac0aaa2172e6b343034673391bd3479ac72149d02815529ac4c7a74697201fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c20324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000463044022044f480d4d35f1e5f443ae447336410905a6932ba45b657437296575766d143d4022007b1e2fffddbcd8931b0cbc9293f997d1251acad15fd91ab7fd1446f61fe6e406d005786f4"
+    },
+    {
+      "id": "brc223.v0.ack.proof-extension-unsupported",
+      "clause": "Version 0 Interop; Statuses",
+      "kind": "ack",
+      "fields": {
+        "body": true,
+        "count": 1,
+        "extensions": [],
+        "flags": 0,
+        "hops": 0,
+        "lastSeq": "000000000000200c",
+        "lifetimeDefault": 300,
+        "lifetimeMax": 3600,
+        "lifetimeMin": 30,
+        "result": 0,
+        "scopeGen": "00000000",
+        "senderId": "0123456789abcdef",
+        "seq": "000000000000200c",
+        "setCount": 0,
+        "setDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "statuses": [
+          {
+            "index": 0,
+            "status": 5
+          }
+        ],
+        "token": "ffc6762020336b01",
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf520000000000000100000123456789abcdefffc6762020336b01000000000000200c000000000000200c000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e0000012c00000e1000000500",
+      "heldTopics": []
+    },
+    {
+      "id": "brc223.v0.proof.whole-object",
+      "clause": "Version 0 Interop; PROOF",
+      "kind": "proof",
+      "fields": {
+        "count": 0,
+        "extensions": [],
+        "flags": 0,
+        "hash": "b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc",
+        "hops": 0,
+        "kind": 1,
+        "offset": 0,
+        "pieceLen": 454,
+        "result": 0,
+        "senderId": "0123456789abcdef",
+        "seq": "000000000000200d",
+        "token": "ffc6762020336b01",
+        "total": 454,
+        "version": 0
+      },
+      "hex": "e3e1f3e802bf540000000000000000000123456789abcdefffc6762020336b01000000000000200d01000000000001c600000000b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc01c601010101ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0200beef016601020002ccce518afdb1e03de979278c89082a56632b7a7f86256322657c2aa4dc7a616b0100373737373737373737373737373737373737373737373737373737373737373701010001000000016f61c04edcee58ba6ae30b4086c4b4c2f96ae4beed78db4da9deb2fc56f64081060000006b483045022100bfc11dbf1dbddffcbc0e4baaa0a618e6f0e7dbec6b9e2f8a77f30259489da2520220013b222dac7513fb31167478f23ae377095b800896f70aaa91ee69ce64bb64e841210324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac00000000"
+    },
+    {
+      "id": "brc223.v1.ack.version-to-a-version-0-proof",
+      "clause": "Version 0 Interop; ACK",
+      "kind": "ack",
+      "fields": {
+        "body": false,
+        "count": 0,
+        "flags": 0,
+        "hops": 0,
+        "result": 5,
+        "senderId": "0123456789abcdef",
+        "seq": "000000000000200d",
+        "token": "0000000000000000",
+        "version": 1
+      },
+      "hex": "e3e1f3e802bf520001000500000000000123456789abcdef0000000000000000000000000000200d"
+    },
+    {
+      "id": "brc223.v1.terms",
+      "clause": "Terms",
+      "kind": "terms",
+      "fields": {
+        "accepts": 7,
+        "door": "027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007",
+        "flags": 1,
+        "floor": 1000,
+        "lanePort": 0,
+        "maxAge": 1008,
+        "maxObject": 65536,
+        "period": 3600,
+        "requires": 2,
+        "version": 1
+      },
+      "hex": "01027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f0000100000000"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "brc223.v1.reject.message-type",
+      "clause": "Header",
+      "kind": "proof",
+      "hex": "e3e1f3e802bf550001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c600000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00c6bea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac00000000",
+      "why": "MsgType 0x55 is not an interest message"
+    },
+    {
+      "id": "brc223.v1.reject.proof-short",
+      "clause": "PROOF",
+      "kind": "proof",
+      "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c600000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00",
+      "why": "85 bytes: a PROOF shorter than 86 bytes"
+    },
+    {
+      "id": "brc223.v1.reject.proof-piece-past-datagram",
+      "clause": "PROOF",
+      "kind": "proof",
+      "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c600000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00c6bea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac000000",
+      "why": "PieceLen runs one byte past the end of the datagram"
+    },
+    {
+      "id": "brc223.v1.reject.proof-piece-past-object",
+      "clause": "PROOF",
+      "kind": "proof",
+      "hex": "e3e1f3e802bf540001000000000000000123456789abcdefffc6762020336b01000000000000200401000000000001c500000100b02cb38cb38b5d743f42c234c975ea5e177cb3da4cbb4086ebaca8752b16e8dc00c6bea6d2353dc0ab1cffffffff04e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e8030000000000002821033791ff1b51de0b83eb9229fa0bdb99a5c0e3cad3908db111c89a6197cba414f2ac0374690275e80300000000000028210270364ff4aef0ef59763c5a3428613f9741c183dd8dcbc4265ea2e9a31f57578aac0374690275a32b0000000000001976a91414db4138d56a2ecfb10881a9be394d9f321985b288ac00000000",
+      "why": "Offset plus PieceLen is one more than Total"
+    },
+    {
+      "id": "brc223.v1.reject.signature-not-last",
+      "clause": "Signed Mode",
+      "kind": "signature",
+      "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002002a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd433045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a17e0002cafe",
+      "why": "an extension follows the signature"
+    },
+    {
+      "id": "brc223.v1.reject.signature-empty",
+      "clause": "Signed Mode",
+      "kind": "signature",
+      "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002002a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c0000870000",
+      "why": "the signature extension has length 0"
+    },
+    {
+      "id": "brc223.v1.reject.signature-der-trailing",
+      "clause": "Signed Mode",
+      "kind": "signature",
+      "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002002a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c000087008e424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd433045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a100",
+      "why": "a byte follows the DER signature"
+    },
+    {
+      "id": "brc223.v1.reject.signature-not-to-anyone",
+      "clause": "Signed Mode",
+      "kind": "signature",
+      "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002002a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c02c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd433045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a1",
+      "why": "byte 37 is not 0: made to a recipient, not to anyone"
+    },
+    {
+      "id": "brc223.v1.reject.signature-over-other-bytes",
+      "clause": "Signed Mode",
+      "kind": "signature",
+      "hex": "e3e1f3e802bf500001000000000100000123456789abcdefffc6762020336b010000000000002003a34ce5a92186884fab55d00dc959372a0d7de471c87ef6ae3571c8a61d5481ee0000012c000087008d424233010324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c00c2f92c9ed9f8113f5c52dda52b235752a49cc89d591b506bd92340b95208dd433045022100fe32399a4b16a5f991b869e7281adb09b191d4112381a0730e35cdbbf926bf0802205cdc8bf7fe5e2208ea7105bf7e229c0f027113dc52ce8330dd5dfa392e9611a1",
+      "why": "Seq changed after signing"
+    },
+    {
+      "id": "brc223.v1.reject.terms-short",
+      "clause": "Terms",
+      "kind": "terms",
+      "hex": "01027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f00001000000",
+      "why": "58 bytes: shorter than a version 1 terms value"
+    },
+    {
+      "id": "brc223.v1.reject.terms-version-0",
+      "clause": "Terms",
+      "kind": "terms",
+      "hex": "00027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa200707020100000000000003e800000e10000003f0000100000000",
+      "why": "terms version 0"
+    }
+  ]
+}
