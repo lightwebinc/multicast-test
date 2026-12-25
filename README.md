@@ -15,6 +15,8 @@ The suite is a Go Docker harness (`harness/`): scenario tests driven by
 `go test`, with the components in containers on `fd10::/64`. Host-level
 deployment testing is outside this suite.
 
+![A Go test harness builds and runs the pipeline in containers on an isolated IPv6 bridge, disturbs the network and asserts on the metrics](docs/figures/harness.svg)
+
 ```
  source ──► proxy (ingress) ──► multicast fabric ──► listener1 / listener2 / listener3
                                       │                 │       │  NACK (escalating)    sink
