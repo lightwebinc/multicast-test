@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	github.com/bsv-blockchain/go-overlay-services v1.3.12
-	github.com/bsv-blockchain/go-sdk v1.7.13
+	github.com/bsv-blockchain/go-sdk v1.7.14
 	github.com/lightwebinc/shard-common v0.29.1
 	github.com/prometheus/client_model v0.6.3
 	github.com/prometheus/common v0.74.0
