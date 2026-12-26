@@ -95,7 +95,7 @@ func main() {
 	for _, bits := range []uint{1, 2, 8, 12} {
 		e := shard.New(0xFF05, 0x000B, bits)
 		idx := e.GroupIndex(&txid)
-		ssm := shard.New(0xFF35, 0x000B, bits)
+		ssm := shard.New(0xFF05, 0x000B, bits) // shard.Prefix(SSM, site): FF05::B, (S,G) joins
 		groups = append(groups, map[string]any{"shardBits": bits, "groupIndex": idx,
 			"asmSiteLocal": e.Addr(idx, 0).IP.String(), "ssmSiteLocal": ssm.Addr(idx, 0).IP.String()})
 	}

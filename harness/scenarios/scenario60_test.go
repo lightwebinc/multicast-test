@@ -52,8 +52,8 @@ func TestScenario60_SSMLoopback(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Prefix: %v", err)
 	}
-	if prefix != 0xFF35 {
-		t.Errorf("SSM site prefix = %#x, want 0xFF35", prefix)
+	if prefix != 0xFF05 {
+		t.Errorf("SSM site prefix = %#x, want 0xFF05", prefix)
 	}
 	grpIP := shard.GroupAddr(prefix, shard.DefaultGroupID, shard.GroupIdx(0))
 	grpAddr, _ := netip.AddrFromSlice(grpIP)

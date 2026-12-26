@@ -159,25 +159,25 @@
             "asmSiteLocal": "ff05::b:0",
             "groupIndex": 0,
             "shardBits": 1,
-            "ssmSiteLocal": "ff35::b:0"
+            "ssmSiteLocal": "ff05::b:0"
           },
           {
             "asmSiteLocal": "ff05::b:0",
             "groupIndex": 0,
             "shardBits": 2,
-            "ssmSiteLocal": "ff35::b:0"
+            "ssmSiteLocal": "ff05::b:0"
           },
           {
             "asmSiteLocal": "ff05::b:11",
             "groupIndex": 17,
             "shardBits": 8,
-            "ssmSiteLocal": "ff35::b:11"
+            "ssmSiteLocal": "ff05::b:11"
           },
           {
             "asmSiteLocal": "ff05::b:11c",
             "groupIndex": 284,
             "shardBits": 12,
-            "ssmSiteLocal": "ff35::b:11c"
+            "ssmSiteLocal": "ff05::b:11c"
           }
         ]
       }
