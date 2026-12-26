@@ -52,12 +52,11 @@ merged as BRCs pull request 391 (commit `8c1a7f4d`).
 The same two-oracle rule applies:
 
 - **Reference**: `cd tpnil/interest-vectors && go run . check ../vectors/multicast-interest-v1.json`
-  decodes every input with shard-common v0.31.2 and compares each field with
+  decodes every input with shard-common v0.34.0 and compares each field with
   the corpus. It encodes each ANNOUNCE, DIGEST, ACK, RESYNC and delivery
   address again and requires the same bytes, and builds each scope again to
   say whether it is in the form a receiver sends. `go run . gen` regenerates
-  the corpus. It is its own Go module because the rest of this repository pins
-  an earlier shard-common. The bytes are unchanged since shard-common v0.29.0.
+  the corpus. It is its own Go module. The bytes are unchanged since shard-common v0.29.0.
 - **Independent**: `node tpnil/vectors/verify-interest.mjs tpnil/vectors/multicast-interest-v1.json`
   decodes from the layouts in the text alone. It recomputes each TopicID
   (SHA-256 of the name), the set digest of every vector that states its held
@@ -109,7 +108,7 @@ SHA-256. Those vectors test the postage check itself; this corpus tests how
 the wire carries it.
 
 - **Reference**: `cd tpnil/interest-vectors && go run . check2 ../vectors/multicast-interest-v2.json`
-  decodes and encodes every input with shard-common v0.31.2, verifies every
+  decodes and encodes every input with shard-common v0.34.0, verifies every
   signature with bcommon's `interestsig` (the check a hop runs), parses the
   terms with bcommon's `door`, and checks `objects` against the postage
   vectors of bcommon v0.58.1. It then replays the scenario through a real

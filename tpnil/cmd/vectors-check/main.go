@@ -76,7 +76,7 @@ func main() {
 				idx := e.GroupIndex(&txid)
 				must(v.ID, int(idx) == num(m["groupIndex"]), "group index at %v bits", m["shardBits"])
 				must(v.ID, e.Addr(idx, 0).IP.String() == m["asmSiteLocal"], "ASM address")
-				must(v.ID, shard.New(0xFF35, 0x000B, uint(num(m["shardBits"]))).Addr(idx, 0).IP.String() == m["ssmSiteLocal"], "SSM address")
+				must(v.ID, shard.New(0xFF05, 0x000B, uint(num(m["shardBits"]))).Addr(idx, 0).IP.String() == m["ssmSiteLocal"], "SSM address")
 			}
 		case "hashkey":
 			var sender [16]byte

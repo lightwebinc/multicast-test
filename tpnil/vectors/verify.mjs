@@ -213,7 +213,7 @@ for (const v of corpus.vectors) {
         const idx = shardIndex(fromHex(i.txid), g.shardBits);
         same(v.id, idx, g.groupIndex, `group index at ${g.shardBits} bits`);
         same(v.id, groupAddress(0xff05, parseInt(i.groupId, 16), idx), g.asmSiteLocal, 'ASM site-local address');
-        same(v.id, groupAddress(0xff35, parseInt(i.groupId, 16), idx), g.ssmSiteLocal, 'SSM site-local address');
+        same(v.id, groupAddress(0xff05, parseInt(i.groupId, 16), idx), g.ssmSiteLocal, 'SSM site-local address');
       }
       break;
     case 'hashkey': {
