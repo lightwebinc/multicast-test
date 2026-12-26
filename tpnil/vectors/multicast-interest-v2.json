@@ -5,8 +5,8 @@
   "wireVersion": 1,
   "note": "Bytes come from the reference encoders. Signatures are BRC-77 signatures made to anyone by the minter key of the postage vectors, with a key id fixed per vector so the corpus is reproducible; a sender's key id is random. The carrier and the sheet are bcommon's topic interest postage vectors, copied byte for byte. The postage vectors are this implementation's admission by proof, not part of BRC-223. The vector marked printedInTheText is the amendment's own test vector 3, asserted byte for byte. Wire version 1 changes nothing in version 0 messages: an implementation passes both this corpus and multicast-interest-v1.json.",
   "reference_impl": {
-    "signatureTermsPostage": "github.com/lightwebinc/bcommon@v0.58.1",
-    "wire": "github.com/lightwebinc/shard-common@v0.31.2"
+    "signatureTermsPostage": "github.com/lightwebinc/bcommon@v0.69.0",
+    "wire": "github.com/lightwebinc/shard-common@v0.34.0"
   },
   "standardSource": {
     "path": "transactions/0223.md",
@@ -21,7 +21,7 @@
     "vector topic": "fd2f6f60924c32db937258fdb11924ef58d2964da5f2e7c992416f87c9c688c2"
   },
   "objects": {
-    "source": "github.com/lightwebinc/bcommon@v0.58.1 testdata/vectors/postage-v1.json",
+    "source": "github.com/lightwebinc/bcommon@v0.69.0 testdata/vectors/postage-v1.json",
     "sourceSha256": "f1c599a72ecf31191ed17af3d4a6eb6f4ea9edf8d18ebf9e1d65d935e1de9104",
     "minterIdentity": "0324653eac434488002cc06bbfb7f10fe18991e35f9fe4302dbea6d2353dc0ab1c",
     "doorIdentity": "027f31ebc5462c1fdce1b737ecff52d37d75dea43ce11c74d25aa297165faa2007",
