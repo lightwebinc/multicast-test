@@ -111,7 +111,7 @@ the wire carries it.
   decodes and encodes every input with shard-common v0.34.0, verifies every
   signature with bcommon's `interestsig` (the check a hop runs), parses the
   terms with bcommon's `door`, and checks `objects` against the postage
-  vectors of bcommon v0.58.1. It then replays the scenario through a real
+  vectors of bcommon v0.69.0. It then replays the scenario through a real
   `interest.Receiver` and requires its answers to be the corpus ACKs, token
   aside. `go run . gen2` regenerates the corpus, with the same bytes each time.
 - **Independent**: the same `verify-interest.mjs`, given this file, holds the
