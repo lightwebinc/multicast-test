@@ -13,8 +13,6 @@ import (
 
 // Scenario 05: Multicast egress bridge (group re-mapping)
 //
-// Ported from the retired bash scenario 05.
-//
 // listener1 re-emits frames from site-local to link-local.
 // listener4 subscribes to link-local and must receive frames.
 func TestScenario05_McEgressBridge(t *testing.T) {

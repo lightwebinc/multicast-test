@@ -8,8 +8,6 @@ import (
 
 // Scenario 02: Functional shard filter
 //
-// Ported from the retired bash scenario 02.
-//
 // Same topology as scenario 01. Asserts that MLD snooping + SHARD_INCLUDE=0,1
 // causes listener2 to receive fewer frames than listener1 (shard filter active),
 // and that subtree-exclude filtering still works within the shard-filtered set.

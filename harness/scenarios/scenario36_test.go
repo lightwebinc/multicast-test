@@ -10,10 +10,8 @@ import (
 
 // Scenario 36: BRC-134 anchor frame: basic delivery
 //
-// Ported from the retired bash scenario 36.
-//
 // Sends anchor frames via TCP. All listeners must receive and forward them
-// on GroupBlockBroadcast (FF0E::B:FFFE).
+// on GroupBlockBroadcast (FF05::B:FFFE at the harness's site scope).
 func TestScenario36_AnchorDelivery(t *testing.T) {
 	ctx := context.Background()
 	e, _, _, _ := basicTopology(t, "s36")

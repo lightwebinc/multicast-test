@@ -125,7 +125,7 @@ test names, make-target filters). Highlights:
 | `harness/driver/` | Docker driver (container lifecycle, network) |
 | `harness/env/` | Scenario environment (node start, readiness) and the network emulation (`tc netem`), burst loss (`nft`) and firewall (`ip6tables`) helpers |
 | `harness/metrics/` | Prometheus scraper and assertion helpers |
-| `tpnil/` | [TPNIL](https://github.com/p2ppsr/interop) component qualification: the pinned component closure and the command a qualification plan runs, the joined configuration (`joined/`) and the frame conformance vectors (`vectors/`) |
+| `tpnil/` | [TPNIL](https://github.com/p2ppsr/interop) component qualification: the pinned component closure and the command a qualification plan runs, the joined configuration (`joined/`) and the frame and topic interest conformance vectors (`vectors/`) |
 
 ## Releases
 

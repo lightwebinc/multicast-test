@@ -8,8 +8,6 @@ import (
 
 // Scenario 06: Functional BRC-128 (Extended Format payload)
 //
-// Ported from the retired bash scenario 06.
-//
 // Same topology as scenario 01 but generator emits BRC-128 (EF) payloads via
 // -payload-format brc128. Infrastructure is payload-agnostic, so all filter
 // ratios from scenario 01 must hold. Additionally, bad_frame drops must be 0

@@ -13,8 +13,6 @@ import (
 
 // Scenario 24: BRC-130 fragmentation: payload hash verification
 //
-// Ported from the retired bash scenario 24.
-//
 // Proxy with FRAG_MTU=1500. listener1 has VERIFY_PAYLOAD_HASH=true.
 // Honest payloads → 0 hash mismatches, forwarded ≈ completed.
 func TestScenario24_FragmentationHashVerify(t *testing.T) {

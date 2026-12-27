@@ -10,8 +10,6 @@ import (
 
 // Scenario 33: BRC-132 subtree data: fragmentation
 //
-// Ported from the retired bash scenario 33.
-//
 // Proxy with FRAG_MTU=1500. Large BRC-132 payloads (256 nodes × 32B = 8192B)
 // are fragmented. Listeners reassemble and forward.
 func TestScenario33_SubtreeDataFragmentation(t *testing.T) {

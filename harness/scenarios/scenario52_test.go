@@ -14,8 +14,6 @@ import (
 
 // Scenario 52: TxID dedup: Redis failure (fail-open)
 //
-// Ported from the retired bash scenario 52.
-//
 // Three HA sibling listeners (one DEPLOYMENT_ID) share Redis. Phase 1 runs
 // with Redis up and shows the backend is live: claim keys land in Redis and
 // the siblings suppress each other's copies. Redis is then stopped. In phase

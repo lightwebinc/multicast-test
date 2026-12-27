@@ -14,8 +14,6 @@ import (
 
 // Scenario 53: TxID dedup: HA sibling failover
 //
-// Ported from the retired bash scenario 53.
-//
 // Three HA sibling listeners (one DEPLOYMENT_ID) share Redis-backed TxID
 // dedup, so each TxID goes to egress once across them. listener2 is stopped
 // between two traffic phases. The survivors must take over its share: in

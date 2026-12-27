@@ -13,8 +13,6 @@ import (
 
 // Scenario 35: Block header egress (BRC-135) via the block push lane
 //
-// Ported from the retired bash scenario 35.
-//
 // listener1 has HEADER_EGRESS_ENABLED=true. Pushes BRC-144 blocks over the
 // proxy's block push lane (port 8727); each becomes one BRC-131 block frame
 // whose 80-byte header the listener egresses (BRC-135).

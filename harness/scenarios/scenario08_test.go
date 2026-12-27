@@ -11,8 +11,6 @@ import (
 
 // Scenario 08: NACK retransmit with BRC-128 (Extended Format) payloads
 //
-// Ported from the retired bash scenario 08.
-//
 // Same topology, loss and late gap fills as scenario 99 but with BRC-128
 // payloads. Verifies that the retry cache and NACK pipeline are
 // payload-agnostic: every gap closes, by a retransmit or its late fill, and

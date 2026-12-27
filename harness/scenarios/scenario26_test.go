@@ -8,8 +8,6 @@ import (
 
 // Scenario 26: BRC-130 fragmentation: high-throughput delivery ratio
 //
-// Ported from the retired bash scenario 26.
-//
 // FRAG_MTU=1500, 4096-byte payload (4 fragments), PPS=500 for 10s.
 // Under no-loss conditions, ≥95% of reassemblies should complete.
 func TestScenario26_FragmentationThroughput(t *testing.T) {
