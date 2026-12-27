@@ -128,7 +128,7 @@ hosts.
 | #   | Title                                         | Test                              | Files                                                          |
 | --- | --------------------------------------------- | --------------------------------- | -------------------------------------------------------------- |
 | 60  | SSM loopback Join/Leave (kernel sanity check) | `TestScenario60_SSMLoopback`      | [harness](harness/scenarios/scenario60_test.go) |
-| 61  | SSM ASM-fallback startup (scaffolding no-op)  | `TestScenario61_SSMASMFallback`   | [harness](harness/scenarios/scenario61_test.go) |
+| 61  | SSM ASM-fallback startup (`SOURCE_MODE=asm`)  | `TestScenario61_SSMASMFallback`   | [harness](harness/scenarios/scenario61_test.go) |
 | 62  | SSM block broadcast follows the publisher roster | `TestScenario62_SSMBlockBroadcastPublishers` | [harness](harness/scenarios/scenario62_test.go) · a decoy at another source, the only manifest announcer, also emits on 0xFFFE; the listener delivers and the retry endpoint caches the publisher's block frames only |
 | 63  | SSM manifest consumer at the stock ports | `TestScenario63_SSMManifestConsumerStockPorts` | [harness](harness/scenarios/scenario63_test.go) · the consumer's socket shares UDP 9001 with four workers: all of them bind (`/readyz`), and unicast to the data port from eight sockets all reaches the workers |
 | 64  | SSM auto-join follows the BRC-139 pilots | `TestScenario64_SSMAutoJoinPilots` | [harness](harness/scenarios/scenario64_test.go) · two `shard-manifest` pilot announcers claim shard 1 for a `SHARD_INCLUDE=0` listener: it delivers shard 1 (as a reference listener on shards 0 and 1 does), drops none as `shard_filter`, and after the pilots expire delivers shard 0 alone |
