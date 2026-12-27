@@ -6,8 +6,8 @@ github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/lightwebinc/bcommon v0.69.0 h1:Ek8CJLolNcbYPk+u8EBY5UE826+4FVAiJFisyhWoRpo=
 github.com/lightwebinc/bcommon v0.69.0/go.mod h1:a6jaR8uWUbD5TxKvLdxd/tJlP47w9VFWQwL/GZj4CQw=
-github.com/lightwebinc/shard-common v0.34.0 h1:W1xMqSmRrV9Gw5Zsl+TPQRcD8RNlqu2CUameTU2Z70g=
-github.com/lightwebinc/shard-common v0.34.0/go.mod h1:Vgc53QrB3rgh7YKwZCRl92a7g0fizzRMm9wJ6v/fJCI=
+github.com/lightwebinc/shard-common v0.35.0 h1:N4OfbcpESW2Y79OCP6+Ivzd/wqcLPbeIzxRKHaWB5aQ=
+github.com/lightwebinc/shard-common v0.35.0/go.mod h1:Vgc53QrB3rgh7YKwZCRl92a7g0fizzRMm9wJ6v/fJCI=
 github.com/mrz1836/go-whatsonchain v1.4.0 h1:dUIQB8F8gwim8fUjdjdq6eSJ/ii0XAFVG32KEEyIUMc=
 github.com/mrz1836/go-whatsonchain v1.4.0/go.mod h1:SAMQltVzWjjBSSIM9KBoLRTFuv9fIrejyEUK95qPDZI=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
