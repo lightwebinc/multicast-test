@@ -11,8 +11,6 @@ import (
 
 // Scenario 16: Per-group retransmit rate limit (no ACK on throttle)
 //
-// Ported from the retired bash scenario 16.
-//
 // Tight RL_GROUP_RATE on retry1, high IP/chain/seq limits so only the group
 // tier fires. The group tier runs after the cache lookup, so only NACKs for
 // frames retry1 holds (the netem losses) reach it; the generator's late gap

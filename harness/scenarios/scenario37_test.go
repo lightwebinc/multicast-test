@@ -11,8 +11,6 @@ import (
 
 // Scenario 37: BRC-134 anchor frame: NACK retransmission
 //
-// Ported from the retired bash scenario 37.
-//
 // 10% loss on listeners + anchor frames. Retry endpoint caches V6 frames
 // and retransmits to GroupBlockBroadcast on NACK.
 func TestScenario37_AnchorRetransmit(t *testing.T) {

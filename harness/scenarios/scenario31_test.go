@@ -11,8 +11,6 @@ import (
 
 // Scenario 31: BRC-131 block announcement: NACK retransmission
 //
-// Ported from the retired bash scenario 31.
-//
 // 10% loss on listeners + block announcements. Retry endpoint caches the V4
 // frames. Listeners detect gaps and NACK → retransmit fills them.
 func TestScenario31_BlockAnnounceRetransmit(t *testing.T) {

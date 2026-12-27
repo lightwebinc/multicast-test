@@ -8,8 +8,6 @@ import (
 
 // Scenario 03: Functional subtree filter
 //
-// Ported from the retired bash scenario 03.
-//
 // Same topology as scenario 01. Focuses on listener3 which has
 // SUBTREE_INCLUDE set to one of 8 subtrees. Asserts that:
 //   - forwarded ≈ received × 1/8

@@ -11,8 +11,6 @@ import (
 
 // Scenario 12: Burst gap + rate limiting
 //
-// Ported from the retired bash scenario 12.
-//
 // Frequent multi-frame gaps, each filled late (500ms) by the generator, and 5%
 // netem loss create a NACK flood. Verifies that the retry endpoint's rate
 // limiter activates AND some retransmits still succeed, and that every gap

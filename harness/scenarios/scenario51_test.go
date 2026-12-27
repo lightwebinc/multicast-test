@@ -13,8 +13,6 @@ import (
 
 // Scenario 51: TxID dedup: collision (single listener, no dedup expected)
 //
-// Ported from the retired bash scenario 51.
-//
 // One listener claims every TxID through the Redis backend. The generator's
 // TxIDs are unique, so no claim may lose: nothing is suppressed and every
 // received frame goes to egress. The claim keys in Redis prove the backend was

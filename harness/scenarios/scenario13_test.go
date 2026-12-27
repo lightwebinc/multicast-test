@@ -11,8 +11,6 @@ import (
 
 // Scenario 13: MISS escalation by tier
 //
-// Ported from the retired bash scenario 13.
-//
 // Topology: proxy + 3 listeners + 3 retry endpoints (T0/P128, T0/P64, T1/P128).
 // Block multicast ingress on retry1+retry2 so their caches are empty.
 // retry3 has a warm cache. Listeners escalate: retry1→MISS, retry2→MISS,

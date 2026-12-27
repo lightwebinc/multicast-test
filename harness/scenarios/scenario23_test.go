@@ -8,8 +8,6 @@ import (
 
 // Scenario 23: BRC-130 fragmentation: shard filter
 //
-// Ported from the retired bash scenario 23.
-//
 // Same as 22, but verifies that shard and subtree filters work correctly
 // on fragmented frames after reassembly.
 func TestScenario23_FragmentationShardFilter(t *testing.T) {

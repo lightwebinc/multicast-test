@@ -11,8 +11,6 @@ import (
 
 // Scenario 14: Multi-endpoint rate limit defense
 //
-// Ported from the retired bash scenario 14.
-//
 // Topology: proxy + 3 listeners + 3 retry endpoints with tight per-IP rate
 // limits. Gap injection drives legitimate NACKs through the escalation chain.
 // The tight RL_IP_RATE ensures rate_limit_drops{level="ip"} fires on at least

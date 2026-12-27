@@ -13,8 +13,6 @@ import (
 
 // Scenario 01: Functional all-shards
 //
-// Ported from the retired bash scenario 01.
-//
 // Topology (5 containers on mcast-fabric fd10::/64):
 //
 //	proxy      fd10::2  shard-proxy, shard_bits=2, site-local multicast

@@ -11,8 +11,6 @@ import (
 
 // Scenario 99: NACK retransmit end-to-end
 //
-// Ported from the retired bash scenario 99.
-//
 // Topology: proxy + 3 listeners + 1 retry endpoint + subtx-gen.
 // 1% netem loss on listeners creates gaps that retry1's cache repairs, and
 // the generator skips a sequence number every 200 frames of each flow and

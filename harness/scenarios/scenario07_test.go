@@ -8,8 +8,6 @@ import (
 
 // Scenario 07: Functional BRC-128 + BRC-124 coexistence
 //
-// Ported from the retired bash scenario 07.
-//
 // Generator alternates BRC-124 (raw) and BRC-128 (EF) payloads via
 // -payload-format mixed. Infrastructure is payload-opaque, so filter
 // ratios from scenario 01 must hold and bad_frame drops must be 0.
