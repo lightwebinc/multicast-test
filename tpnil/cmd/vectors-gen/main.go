@@ -120,7 +120,7 @@ func main() {
 	var frags []map[string]any
 	for i, part := range [][]byte{p2000[:1348], p2000[1348:]} {
 		buf := make([]byte, frame.HeaderSizeV3+len(part))
-		n, err := frame.EncodeFragment(buf, fid, subtree, 0x0102030405060708, uint64(i+1), 2000, uint16(i), 2, 0x00, part)
+		n, err := frame.EncodeFragment(buf, fid, subtree, 0x0102030405060708, uint64(i+1), 2000, uint16(i), 2, 0x00, 0x00, part)
 		assert(err == nil, "fragment encode")
 		frags = append(frags, map[string]any{"fragIndex": i, "seqNum": i + 1, "wireBytes": n, "frameHex": h(buf[:n])})
 	}
