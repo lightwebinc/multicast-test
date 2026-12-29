@@ -3,7 +3,7 @@ module github.com/lightwebinc/multicast-test/tpnil/interest-vectors
 go 1.27.4
 
 require (
-	github.com/bsv-blockchain/go-sdk v1.7.13
+	github.com/bsv-blockchain/go-sdk v1.7.14
 	github.com/lightwebinc/bcommon v0.69.0
 	github.com/lightwebinc/shard-common v0.35.0
 )
