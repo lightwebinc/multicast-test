@@ -1,7 +1,7 @@
 github.com/bitcoin-sv/bdk/module/gobdk v1.4.0 h1:NwABnY142sn8c8k9mXMVuzQ4/cMtfO/MIBNTOG/8G7E=
 github.com/bitcoin-sv/bdk/module/gobdk v1.4.0/go.mod h1:4+9yqcRvP0pKh5YqyPrq56SaRIdpLd9aE2wrj6AnG9E=
-github.com/bsv-blockchain/go-sdk v1.7.13 h1:J63RvASmbc3Qw18VcWPUrcXS7EaekQlNNyE6f+ji0aY=
-github.com/bsv-blockchain/go-sdk v1.7.13/go.mod h1:9PMKJbcFWzVvA0yYXMubePuqEIwCozCjAPYTxqHCDoQ=
+github.com/bsv-blockchain/go-sdk v1.7.14 h1:i6h4ckkwOH4Oeli/ss7P1iLJnME2cNUjq9lzsU+PeJo=
+github.com/bsv-blockchain/go-sdk v1.7.14/go.mod h1:9PMKJbcFWzVvA0yYXMubePuqEIwCozCjAPYTxqHCDoQ=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/lightwebinc/bcommon v0.69.0 h1:Ek8CJLolNcbYPk+u8EBY5UE826+4FVAiJFisyhWoRpo=
